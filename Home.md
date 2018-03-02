@@ -15,5 +15,6 @@ In-depth documentation links follow:
 
 - [[Installation]]
 - [[Services]]
-- [[Workflow]]
+- [[Server Setup]]
 - [[Using NCA]]
+- [[Workflow (Technical)]]
