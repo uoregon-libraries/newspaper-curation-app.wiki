@@ -60,6 +60,17 @@ Before anything can be done, the following setup has to happen:
    - The system which ingests batches into ONI can read from the batch
      output path
 
+### Job Runner and HTTP Server
+
+The job runner must be run to process all queued up jobs as well as looking for
+born-digital issues which are ready to re-enter the workflow application (more
+information on this below).
+
+The HTTP server must be run for users to log into the site and perform workflow
+tasks such as queueing issues for processing, entering metadata, etc.
+
+See the [[Services]] document for setting these up.
+
 Folder structures
 ---
 
