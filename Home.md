@@ -13,4 +13,7 @@ well as scanned newspapers, into a one-batch
 
 In-depth documentation links follow:
 
-- [[Workflow Setup]]
+- [[Installation]]
+- [[Services]]
+- [[Workflow]]
+- [[Using NCA]]
