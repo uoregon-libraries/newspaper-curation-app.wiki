@@ -80,6 +80,32 @@ You can also run the various watchers in their own processes if you need more
 granularity, but that's left as an exercise for the reader to avoid
 documentation that no longer matches reality....
 
+Batch Queue
+---
+
+The queue-batches tool is currently run manually.  Until more of the batch
+ingest can be automated, it is safest to require somebody to manually watch the
+process which tries to gather up issues into a batch.  This can of course be
+set up to run on cron if so desired.
+
+Execution is simple:
+
+    ./bin/queue-batches -c ./settings
+
+The job runner will do the rest of the work, eventually putting batches into
+your configured `BATCH_OUTPUT_PATH`.  You'll know they're ready once batch
+folders have been named "batch_*", as the names are always ".wip*" until the
+batch is safe to load into a staging environment.
+
+**Note** that even when batches are ready for staging, there is still a
+potentially slow job to be done generating the bag manifest and other
+[BagIt](https://en.wikipedia.org/wiki/BagIt) tag files.  These files aren't
+necessary for ingest, and serve primarily to help detect data degradation, but
+the batch should not be considered production-ready until that job is done.  At
+the moment the only way to detect that job's completion is either looking at
+the jobs table directly or else checking for a complete and valid
+"tagmanifest-sha256.txt" in the batch root directory.
+
 Other Tools
 ---
 

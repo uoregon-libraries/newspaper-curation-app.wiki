@@ -51,6 +51,11 @@ Before anything can be done, the following setup has to happen:
      complete and they're put into a batch for ingest.
    - `ISSUE_CACHE_PATH` (`/var/local/news/nca/cache`): This just needs to be
      created.  The app will use this to speed up issue lookups.
+1. Make sure that the workflow path and the batch output path are on the same
+   filesystem!  This ensures the batch generator will be able to hard-link
+   files, rather than copying them, which saves a significant amount of time
+   when building large batches.  **NOTE**: the system currently *requires*
+   this, and will fail if an attempt to hard-link files fails.
 1. Permissions have to be set up such that:
    - Humans can rename PDFs in the page review path
    - Humans can drop off scanned PDF/TIFF pairs in the scans path

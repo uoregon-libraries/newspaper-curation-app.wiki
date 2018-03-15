@@ -78,6 +78,39 @@ Post-Metadata / Batch Generation
 
 After metadata has been entered and approved, the issue is considered "done".
 An issue XML will be generated (using the METS template defined by the setting
-`XML_TEMPLATE_PATH`), then the issue will be marked ready for batching.
+`METS_XML_TEMPLATE_PATH`) and born-digital issues' master PDFs are moved into
+the issue location for safe-keening.  Assuming these are done without error,
+the issue is marked "ready for batching".
 
-The batch generator blah blah blah **TODO** fill this in when it's built
+The batch queue command-line script grabs all issues which are ready to be
+batched, organizes them by MARC Org Code (a.k.a., awardee) for batching (*each
+awardee must have its issues in a separate batch*), and generates batches if
+there are enough pages (see the `MINIMUM_ISSUE_PAGES` setting).
+
+**Note**: the `MINIMUM_ISSUE_PAGES` setting will be ignored if any issues
+waiting to be batched have been ready for batching for more than 30 days.  This
+is necessary to handle cases where an issue had to have special treatment after
+the bulk of a batch was completed, and would otherwise just sit and wait
+indefinitely.
+
+Once batches are generated, they will appear in the configured
+`BATCH_OUTPUT_PATH`.  The `batches` table in the database will show the batch
+with a `status` of "qc_ready".
+
+Please note that a bagit job will still be running in the background.  Bag
+files are unnecessary to load a batch into ONI or Chronam, so the job can
+happen while somebody is reviewing the batch on a staging server, but the batch
+should **not be considered production-ready** until the bagit files are
+generated.  You can monitor the status of the job in the database directly, or
+just watch for a valid tag manifest file.
+
+If the batch has any bad issues, (TODO: make a utility!) it must be
+[[manually fixed|Batch-Manual_Fix]] by modifying the database.
+
+Once the batch has been approved in staging, (TODO: another utility!) run the
+command-line utility XYZZY, which will update the batch to state that it's
+considered "gold".  The batch and its issues will be flagged as being in
+production, as it is assumed there wouldn't be any reason they won't be loaded
+shortly.  Copy or move the batches to your production ingest location, archive
+them, or whatever process you need.  (TODO: another utility could handle this
+more nicely)
