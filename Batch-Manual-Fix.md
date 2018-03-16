@@ -18,4 +18,4 @@ Fixing the batch
 Do this *only after all incorrect issues are pulled off the batch*
 
 - Update the batch to have the status 'failed_qc' in the database
-- `./bin/requeue-batch -c ./settings --batch-id <batch id>`
+- Requeue the batch: `./bin/requeue-batch -c ./settings --batch-id <batch id>`
