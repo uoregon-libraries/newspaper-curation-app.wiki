@@ -39,7 +39,7 @@ something like Adobe Bridge to review and rename in batch.  Once complete, an
 issue's filenames should be in the format `dddd.pdf`; e.g., `0001.pdf`,
 `0002.pdf`, etc.
 
-For scanned issues, since are in-house for us, it is assumed they're already
+For scanned issues, since they are in-house for us, it is assumed they're already
 going to be properly named (`dddd.tif` and `dddd.pdf`) and ordered, so after
 being queued, they get moved and processed for derivatives, then they're
 available in the workflow for metadata entry.
@@ -51,7 +51,9 @@ Once issues are ready for derivatives (born-digital issues have been queued,
 pre-processed, and renamed; scanned issues have been queued and moved), a job
 is queued for derivative processing.  This creates JP2 images from either the
 PDFs (born-digital) or TIFFs (scanned), and the ALTO-compatible OCR XML based
-on the test in the PDF.
+on the text in the PDF.  In our process, the PDFs are created by OCRing the
+TIFFs.  This process is manual and out-of-band since we rely on Abbyy, and
+there isn't a particularly easy way to integrate it into our workflow.
 
 The derivative generation process is probably the slowest job in the system.
 As such, it is particularly susceptible to things like server power outage.  In
@@ -64,7 +66,7 @@ The derivative jobs are very fault-tolerant:
   issue folder after the derivative has been generated successfully
 - Derivatives which were already created are not rebuilt
 
-These two factors make it easy to re-kickoff a derivative process without
+These two factors make it easy to re-kick-off a derivative process without
 worrying about data corruption.
 
 Additionally, if derivatives do need to be forcibly regenerated, it's possible
@@ -79,7 +81,7 @@ Post-Metadata / Batch Generation
 After metadata has been entered and approved, the issue is considered "done".
 An issue XML will be generated (using the METS template defined by the setting
 `METS_XML_TEMPLATE_PATH`) and born-digital issues' master PDFs are moved into
-the issue location for safe-keening.  Assuming these are done without error,
+the issue location for safe-keeping.  Assuming these are done without error,
 the issue is marked "ready for batching".
 
 The batch queue command-line script grabs all issues which are ready to be
@@ -104,8 +106,9 @@ should **not be considered production-ready** until the bagit files are
 generated.  You can monitor the status of the job in the database directly, or
 just watch for a valid tag manifest file.
 
-If the batch has any bad issues, (TODO: make a utility!) it must be
-[[manually fixed|Batch-Manual-Fix]] by modifying the database.
+If the batch has any bad issues, (TODO: make a utility!) it must be [[manually
+fixed|Batch-Manual-Fix]] by modifying the database and kicking off a job to
+queue the batch again.
 
 Once the batch has been approved in staging, (TODO: another utility!) run the
 command-line utility XYZZY, which will update the batch to state that it's
