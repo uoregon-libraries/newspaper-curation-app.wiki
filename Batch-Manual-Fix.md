@@ -15,7 +15,7 @@ Fixing issues
 Fixing the batch
 ---
 
-Do this *only after all issues are pulled off the batch*
+Do this *only after all incorrect issues are pulled off the batch*
 
 ### The easy way
 

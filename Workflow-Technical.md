@@ -105,7 +105,7 @@ generated.  You can monitor the status of the job in the database directly, or
 just watch for a valid tag manifest file.
 
 If the batch has any bad issues, (TODO: make a utility!) it must be
-[[manually fixed|Batch-Manual_Fix]] by modifying the database.
+[[manually fixed|Batch-Manual-Fix]] by modifying the database.
 
 Once the batch has been approved in staging, (TODO: another utility!) run the
 command-line utility XYZZY, which will update the batch to state that it's
