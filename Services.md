@@ -106,6 +106,22 @@ the moment the only way to detect that job's completion is either looking at
 the jobs table directly or else checking for a complete and valid
 "tagmanifest-sha256.txt" in the batch root directory.
 
+Bulk Upload Queue
+---
+
+The `bulk-issue-queue` tool allows you to push uploaded issues into the
+workflow in bulk.  This should *only* be used when you have some other
+validation step that happens to the issues of the given type (born digital or
+scanned), otherwise you may find a lot of errors that require manual
+intervention of issues in the workflow, which is always more costly than
+catching problems prior to queueing.
+
+Sample usage:
+
+    ./bin/bulk-issue-queue -c ./settings --type scan --key sn12345678
+
+Run without arguments for a more full description of options
+
 Other Tools
 ---
 
