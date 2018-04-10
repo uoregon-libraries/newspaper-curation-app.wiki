@@ -27,9 +27,7 @@ Compile
 ---
 
 Compilation requires [Go](https://golang.org/dl/) 1.9 or later, golint, and
-[gb](https://getgb.io/).  Migrating the database can be done manually by
-executing the "up" sections of the various migration files, but it's *far*
-easier to just use [goose](https://bitbucket.org/liamstask/goose).
+[gb](https://getgb.io/).
 
 The easiest way to compile is simply running `make` in the source directory.
 This will grab various Go packages the application requires, validate the
@@ -37,3 +35,16 @@ current code (for development purposes), and build all the binaries.
 
 Once you've compiled, the two key binaries are going to be `bin/server` for the
 HTTP listener, and `bin/run-jobs`, the job queue processor.
+
+Database Setup
+---
+
+Creating / migrating the database can be done manually by
+executing the "up" sections of the various migration files, but it's *far*
+easier to just use [goose](https://bitbucket.org/liamstask/goose):
+
+    goose up
+
+If you use docker:
+
+    docker-compose run --rm db-migrate goose up
