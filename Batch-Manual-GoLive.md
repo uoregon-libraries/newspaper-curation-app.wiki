@@ -1,13 +1,6 @@
 Manually Flagging Batches as Live
 ===
 
-command-line utility XYZZY, which will update the batch to state that it's
-considered "gold".  The batch and its issues will be flagged as being in
-production, as it is assumed there wouldn't be any reason they won't be loaded
-shortly.  Copy or move the batches to your production ingest location, archive
-them, or whatever process you need.  (TODO: another utility could handle this
-more nicely)
-
 Once the batch has been approved in staging, the following steps must be taken,
 at least for the UO workflow:
 
