@@ -48,3 +48,5 @@ easier to just use [goose](https://bitbucket.org/liamstask/goose):
 If you use docker:
 
     docker-compose run --rm db-migrate goose up
+
+(Note that if you are using docker, you shouldn't have to migrate manually unless something went wrong, such as can happen during development)
