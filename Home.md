@@ -18,3 +18,6 @@ In-depth documentation links follow:
 - [[Server Setup]]
 - [[Using NCA]]
 - [[Workflow (Technical)|Workflow-Technical]]
+
+Also, see the [[Glossary]] for some of the crazy terms I've invented that won't
+make sense otherwise.  It's fun!
