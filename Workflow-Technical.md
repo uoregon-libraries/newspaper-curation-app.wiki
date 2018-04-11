@@ -1,6 +1,10 @@
 Newspaper Curation App - Workflow (Technical)
 ===
 
+This document attempts to explain the entire workflow from upload to batch
+generation in a way that developers can understand what's needed and how to at
+least begin investigating if something goes wrong.
+
 Jobs and the Job Queue
 ---
 
@@ -9,7 +13,7 @@ default setup splits jobs up to ensure quick jobs, like moving an issue from
 one location to another on the filesystem, are run separately from slow jobs
 like generating JP2 files.  This ensures that slow jobs don't hold up the
 faster jobs, but could be confusing if you're expecting to see jobs run in the
-order they are queued.
+order they are queued.  It also tends to make raw job logs confusing.
 
 The job runner also looks for issues in the page review area that have been
 renamed and are ready to enter the workflow.
@@ -21,12 +25,13 @@ STDERR, so those can be captured and reviewed.
 Uploads
 ---
 
-Whenever issues are uploaded into the folder structures described above, the
-application's "Uploaded Issues" pages will display these issues along with any
-obvious errors the application was able to detect.  After a reasonable amount
-of time (to ensure uploading is completed; some publishers slowly upload issue
-pages throughout the day), issues may be queued up for processing.  The issues
-will be displayed, but queueing will be disabled.
+Whenever issues are uploaded into the folder structures described in the
+[[Server Setup]] document, the application's "Uploaded Issues" pages will
+display these issues along with any obvious errors the application was able to
+detect.  After a reasonable amount of time (to ensure uploading is completed;
+some publishers slowly upload issue pages throughout the day, or even multiple
+days), issues may be queued up for processing.  Too-new issues will be
+displayed, but queueing will be disabled.
 
 Born-digital issues, when queued, are preprocessed (in order to ensure
 derivatives can be generated, forcing one-pdf-per-page, etc.), then moved into
@@ -35,14 +40,19 @@ the page review area.  The pages will be named sequentially in the format
 PDFs might already be ordered correctly, but we've found the need to manually
 reorder them many times, and have decided an out-of-band process for reviewing
 and reordering is necessary.  An easy approach is to have somebody use
-something like Adobe Bridge to review and rename in batch.  Once complete, an
-issue's filenames should be in the format `dddd.pdf`; e.g., `0001.pdf`,
-`0002.pdf`, etc.
+something like Adobe Bridge to review and rename in bulk.  Once complete, an
+issue's filenames need to be in the format `dddd.pdf`; e.g., `0001.pdf`,
+`0002.pdf`, etc.  Until issues are renamed in this way, the job runner will not
+pick them up.
 
 For scanned issues, since they are in-house for us, it is assumed they're already
 going to be properly named (`dddd.tif` and `dddd.pdf`) and ordered, so after
 being queued, they get moved and processed for derivatives, then they're
 available in the workflow for metadata entry.
+
+The bulk upload queue tool (compiled to `bin/bulk-issue-queue`) can be used to
+push all issues of a given type (scan vs. born digital) and issue key into the
+workflow as if they'd be queued from the web app.
 
 Derivative Processing
 ---
@@ -84,10 +94,11 @@ An issue XML will be generated (using the METS template defined by the setting
 the issue location for safe-keeping.  Assuming these are done without error,
 the issue is marked "ready for batching".
 
-The batch queue command-line script grabs all issues which are ready to be
-batched, organizes them by MARC Org Code (a.k.a., awardee) for batching (*each
-awardee must have its issues in a separate batch*), and generates batches if
-there are enough pages (see the `MINIMUM_ISSUE_PAGES` setting).
+The batch queue command-line script (compiled to `bin/queue-batches`) grabs all
+issues which are ready to be batched, organizes them by MARC Org Code (a.k.a.,
+awardee) for batching (*each awardee must have its issues in a separate
+batch*), and generates batches if there are enough pages (see the
+`MINIMUM_ISSUE_PAGES` setting).
 
 **Note**: the `MINIMUM_ISSUE_PAGES` setting will be ignored if any issues
 waiting to be batched have been ready for batching for more than 30 days.  This
@@ -111,9 +122,6 @@ fixed|Batch-Manual-Fix]] by modifying the database and kicking off a job to
 queue the batch again.
 
 Once the batch has been approved in staging, (TODO: another utility!) run the
-command-line utility XYZZY, which will update the batch to state that it's
-considered "gold".  The batch and its issues will be flagged as being in
-production, as it is assumed there wouldn't be any reason they won't be loaded
-shortly.  Copy or move the batches to your production ingest location, archive
-them, or whatever process you need.  (TODO: another utility could handle this
-more nicely)
+[[manual go-live|Batch-Manual-GoLive]] process to get the batch and its issues
+to be properly recognized by the rest of NCA as no longer being part of the
+workflow.
