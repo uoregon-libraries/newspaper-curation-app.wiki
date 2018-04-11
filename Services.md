@@ -8,9 +8,9 @@ the external services (such as an IIIF server, MySQL / MariaDB, and Apach)
 container-based, you are strongly advised to look at the docker files - they
 make it clear precisely how the stack should be set up.
 
-**Note**: The repository contains working examples for RHEL 7 systemd services
-to start the job runner as well as the workflow http server:
-<https://github.com/uoregon-libraries/newspaper-curation-app/tree/master/rhel7>.
+**Note**: If you do go manual, the repository contains working examples for
+RHEL 7 systemd services to start the job runner as well as the workflow http
+server: <https://github.com/uoregon-libraries/newspaper-curation-app/tree/master/rhel7>.
 Consider looking at these to better understand how you might manage a
 production installation.
 
@@ -44,9 +44,14 @@ The relevant commit links follow:
 ### Administrator First-Time Setup
 
 Your first session should be started by running the server with the `--debug`
-flag, then you can hit `/sftp?debuguser=sysadmin` to log in as a super admin.
-You can then set up other users as necessary.  Once you have Apache set up to
-do the authentication, you shouldn't need to enable `--debug` again.
+flag, then you can hit `/nca-legacy/user-list.php?debug_user=sysadmin` to log
+in as a super admin.  You can then set up other users as necessary.  Once you
+have Apache set up to do the authentication, you shouldn't need to enable
+`--debug` again.
+
+Note that due to my own incompetence, the legacy app `debug_user` flag doesn't
+work for the new Go-based app, so you have to visit one of the non-legacy paths
+with `debuguser=sysadmin`.  e.g., `/nca/workflow?debuguser=jechols`.  Dang it.
 
 ### IIIF Image Server
 
@@ -59,7 +64,7 @@ A simple invocation can be done by using the NCA settings file, since
 it is compatible with bash, and has all the settings RAIS needs:
 
     source /path/to/nca/settings
-    /path/to/rais-server --address ":12416" \
+    /path/to/rais-server --address ":12415" \
         --tile-path $WORKFLOW_PATH \
         --iiif-url "$IIIF_BASE_URL" \
         --log-level INFO
