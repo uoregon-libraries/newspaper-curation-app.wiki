@@ -8,9 +8,13 @@ You'll need:
 
 - Go and some dependencies (see below)
 - Poppler Utils for PDF processing
-- OpenJPEG 2 for JP2 generation
+- OpenJPEG 2 + command-line tools for JP2 generation
+  - The command-line tools will probably need to be **manually compiled** to
+    support converting PNG files.  Most distributions of Linux don't have this
+    by default, hence the need to manually compile.
 - MariaDB
-- An IIIF server capable of handling tiled JP2 files
+- An IIIF server capable of handling tiled JP2 files without a ton of overhead (e.g.,
+  [RAIS](https://github.com/uoregon-libraries/rais-image-server))
 - Apache for authentication as well as proxying to NCA and the IIIF server
 
 **Please note**: The easiest way to get up and running with NCA is via
@@ -35,6 +39,12 @@ current code (for development purposes), and build all the binaries.
 
 Once you've compiled, the two key binaries are going to be `bin/server` for the
 HTTP listener, and `bin/run-jobs`, the job queue processor.
+
+Note that even if you do use Docker, you'll probably want to have your dev
+system set up to compile the binaries.  With a suitable
+`docker-compose.override.yml` file (like the provided
+`docker-compose.override.yml-example`), the binaries are mounted into the
+container, allowing for quicker code changes.
 
 Database Setup
 ---
