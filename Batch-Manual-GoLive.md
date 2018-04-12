@@ -25,7 +25,15 @@ up, etc., you can *remove the workflow folders*.  This isn't automated
 currently, so you'll have to get an export from the database of the `location`
 field for all issues you wish to remove from the filesystem.  You should delete
 these as well as updating the database so that the issue location is empty, as
-a way to indicate the issue described in the database no longer exists.
+a way to indicate the issue described in the database no longer exists.  It's
+on the live site, and therefore NCA, as a workflow processor, should no longer
+consider it a local issue.
+
+However, don't remove the database records if you don't have a really good
+reason to do so.  If the batch turns out to be bad, it'll be a lot easier to
+fix if you have the metadata for all the issues.  It will likely be tedious to
+pull the batch and move all the issues into the workflow again, but a lot less
+tedious than fixing the batch without the data in the database.
 
 Once all this is done, you should update the batch status to `live_done` to
 indicate there is nothing else to do.
