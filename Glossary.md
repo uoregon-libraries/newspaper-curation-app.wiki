@@ -41,4 +41,5 @@ Terms I've made up which may be important for developers and users:
   to a necessary evil of misusing MOC in order to provide attribution.
   Currently ONI and chronam don't provide a way to separate image attribution
   from the awardee.  For anything that isn't awarded by the Library of
-  Congress, technically there is no awardee.
+  Congress, technically there is no awardee, but the software can't actually
+  accommodate a batch that doesn't have this set to *something*.
