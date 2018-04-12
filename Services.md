@@ -4,9 +4,9 @@ Newspaper Curation App - Services
 NCA has two key services which you'll have to run, in addition to the rest of
 the external services (such as an IIIF server, MySQL / MariaDB, and Apach)
 
-**Once again**, if you're doing a manual installation rather than
-container-based, you are strongly advised to look at the docker files - they
-make it clear precisely how the stack should be set up.
+If you're doing a manual installation rather than container-based, you are
+strongly advised to look at the docker files - they make it clear precisely how
+the stack should be set up.
 
 **Note**: If you do go manual, the repository contains working examples for
 RHEL 7 systemd services to start the job runner as well as the workflow http
@@ -14,16 +14,25 @@ server: <https://github.com/uoregon-libraries/newspaper-curation-app/tree/master
 Consider looking at these to better understand how you might manage a
 production installation.
 
-server
+HTTP Server
 ---
 
-This is the web server which exposes all of NCA's workflow UI.  Please
+`server` is the web server which exposes all of NCA's workflow UI.  Please
 note that, at the moment, this requires Apache sitting in front of the server
 for authentication.
 
-### Usage
+Running this is fairly simple once settings are configured:
 
-**NOTE**: The server builds a cache of issues and regularly rescans the
+    /usr/local/nca/server -c /usr/local/nca/settings --parent-webroot=/odnp-admin
+
+This currently relies on running the
+[legacy pdf-to-chronam-admin](https://github.com/uoregon-libraries/pdf-to-chronam-admin)
+tool, though we're planning to phase that out eventually.  Again, see the
+docker files for examples of how you might set this up.
+
+### Gotcha
+
+**NOTE**: `server` builds a cache of issues and regularly rescans the
 filesystem and the live site to keep its cache nearly real-time for almost
 instant lookups of issue data.  However, building this cache requires the live
 site to use the same JSON endpoints chronam uses.
@@ -40,34 +49,6 @@ The relevant commit links follow:
 - [Override IIIF JSON endpoints with previous JSON](https://github.com/uoregon-libraries/oregon-oni/commit/067ab17084d9015996932d2e001226aa18bbcdb6)
 - [Fix batch JSON pagination](https://github.com/uoregon-libraries/oregon-oni/commit/0463435615b23058ca1bc2afd8017e7001dc0657)
 - [Fix missing route name](https://github.com/uoregon-libraries/oregon-oni/commit/94f84a30abd6ad5a38c8bd932a95297e1a9b1989)
-
-### Administrator First-Time Setup
-
-Your first session should be started by running the server with the `--debug`
-flag, then you can hit `/nca-legacy/user-list.php?debug_user=sysadmin` to log
-in as a super admin.  You can then set up other users as necessary.  Once you
-have Apache set up to do the authentication, you shouldn't need to enable
-`--debug` again.
-
-Note that due to my own incompetence, the legacy app `debug_user` flag doesn't
-work for the new Go-based app, so you have to visit one of the non-legacy paths
-with `debuguser=sysadmin`.  e.g., `/nca/workflow?debuguser=jechols`.  Dang it.
-
-### IIIF Image Server
-
-You must stand up an IIIF image server for metadata entry and review, as those
-require visibility into the newspaper images.
-[RAIS](https://github.com/uoregon-libraries/rais-image-server) is the
-recommended image server due to its simplicity.
-
-A simple invocation can be done by using the NCA settings file, since
-it is compatible with bash, and has all the settings RAIS needs:
-
-    source /path/to/nca/settings
-    /path/to/rais-server --address ":12415" \
-        --tile-path $WORKFLOW_PATH \
-        --iiif-url "$IIIF_BASE_URL" \
-        --log-level INFO
 
 Job Runner
 ---
@@ -134,3 +115,23 @@ You'll find a lot of other tools in `bin` after compiling NCA.  Most
 have some kind of useful help, so feel free to give them a try, but they won't
 be documented in depth.  Most are one-offs to help diagnose problems or test
 features, and shouldn't be necessary for regular use of this software.
+
+IIIF Image Server
+---
+
+An IIIF server is not included (and it wouldn't make sense to couple into every
+app that needs to show images).  However, in order to use NCA to see newspaper
+pages, you will need an IIIF server of some kind.
+
+[RAIS](https://github.com/uoregon-libraries/rais-image-server) is the
+recommended image server: it's easy to install and run, and it handles JP2s
+without any special configuration.
+
+A simple invocation can be done by using the NCA settings file, since
+it is compatible with bash, and has all the settings RAIS needs:
+
+    source /path/to/nca/settings
+    /path/to/rais-server --address ":12415" \
+        --tile-path $WORKFLOW_PATH \
+        --iiif-url "$IIIF_BASE_URL" \
+        --log-level INFO
