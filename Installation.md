@@ -23,9 +23,9 @@ our Docker configuration / setup.
 - <https://github.com/uoregon-libraries/newspaper-curation-app/blob/master/docker-compose.yml>
 - <https://github.com/uoregon-libraries/newspaper-curation-app/tree/master/docker>
 
-It's not difficult to set up the stack manually, but if you go that route, it's
-going to be a lot easier if you look at the docker setup in order to see every
-piece of the stack that's needed.
+It's not difficult to run NCA on a VM or bare metal, but if you go that
+route, you'll find the docker setup helpful just in terms of understanding the
+full stack and configuration.
 
 Compile
 ---
@@ -35,7 +35,14 @@ Compilation requires [Go](https://golang.org/dl/) 1.9 or later, golint, and
 
 The easiest way to compile is simply running `make` in the source directory.
 This will grab various Go packages the application requires, validate the
-current code (for development purposes), and build all the binaries.
+current code (via golint, gofmt, and go vet, for development purposes), and
+build all the binaries.
+
+A full compilation from a clean repository should take about 15 seconds, though
+this can depend on network speed the first time dependencies are pulled from
+github.  Subsequent compiles generally take under 5 seconds.  If that's still
+too long, and you don't mind skipping the code validations, `make fast` will
+skip the validator entirely, usually saving 1-2 seconds.
 
 Once you've compiled, the two key binaries are going to be `bin/server` for the
 HTTP listener, and `bin/run-jobs`, the job queue processor.
@@ -59,4 +66,5 @@ If you use docker:
 
     docker-compose run --rm db-migrate goose up
 
-(Note that if you are using docker, you shouldn't have to migrate manually unless something went wrong, such as can happen during development)
+(Note that if you are using docker, you shouldn't have to migrate manually
+unless something went wrong, such as can happen during development)
