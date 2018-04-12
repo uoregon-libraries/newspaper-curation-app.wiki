@@ -1,7 +1,7 @@
 Glossary
 ===
 
-NDNP
+NDNP / Newspaper Catalogers
 ---
 
 These are terms I'm trying to use properly, but which I sometimes still mess
