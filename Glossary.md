@@ -1,6 +1,25 @@
 Glossary
 ===
 
+NDNP
+---
+
+These are terms I'm trying to use properly, but which I sometimes still mess
+up.  Don't let that happen to you!
+
+- **Title**: A distinct newspaper title, such as *The Daily Prophet*.  All
+  titles will have a unique LCCN.
+- **LCCN**: Library of Congress Control Number:
+  <https://en.wikipedia.org/wiki/Library_of_Congress_Control_Number>.  In terms
+  of NCA (and ONI and chronam), this uniquely identifies a newspaper title.
+- **Issue**: A single published issue of a newspaper title, such as the April
+  20th edition of *The Daily Prophet*.  Github users beware, it's easy to hear
+  "I need you to fix an issue" and stare blankly before realizing what was
+  meant.
+
+Made-up
+---
+
 Terms I've made up which may be important for developers and users:
 
 - **Issue Key**: This is a combination of an LCCN and optional date elements,
@@ -13,3 +32,10 @@ Terms I've made up which may be important for developers and users:
   - `DD` is optional, but if present must be a two-digit day of the month
   - `EE` is optional, but if present must be a two-digit edition number
   - Each optional part must have all other optional pieces before it; e.g., you can't specify `LCCN/MM`
+- **MOC** or **MARC Org Code**: Not made up by me, but the short form, "MOC",
+  may be seen a lot due to my laziness.  This is just the MARC Organization
+  Code designating the awardee of a publication.  In chronam and ONI, this
+  determines the image attribution line, e.g., "Image provided by: Dallas
+  Public Library; Dallas, OR".  This has unfortunately been misused in order to
+  provide attribution since the chronam / ONI software doesn't have a way to
+  separate NDNP awardees from attribution.
