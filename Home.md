@@ -13,11 +13,13 @@ well as scanned newspapers, into a one-batch
 
 In-depth documentation links follow:
 
+- Read the [[Glossary]] first: it has some common newspaper terms, as well as
+  crazy terms I've invented that won't make sense otherwise.  It's fun!
 - [[Installation]]
-- [[Services]]
 - [[Server Setup]]
+  - [[User Setup]]
+- [[Uploads: folder and file specs|Uploads-Folder-and-File-Specs]]
+- [[Services]]
 - [[Using NCA]]
+- [[Workflow Overview]]
 - [[Workflow (Technical)|Workflow-Technical]]
-
-Also, see the [[Glossary]] for some of the crazy terms I've invented that won't
-make sense otherwise.  It's fun!
