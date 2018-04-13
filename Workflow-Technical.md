@@ -117,9 +117,9 @@ should **not be considered production-ready** until the bagit files are
 generated.  You can monitor the status of the job in the database directly, or
 just watch for a valid tag manifest file.
 
-If the batch has any bad issues, (TODO: make a utility!) it must be [[manually
-fixed|Batch-Manual-Fix]] by modifying the database and kicking off a job to
-queue the batch again.
+If the batch has any bad issues, (TODO: make a utility!) it must be
+[[manually fixed|Batch-Manual-Fix]] by modifying the database and kicking off a
+job to queue the batch again.
 
 Once the batch has been approved in staging, (TODO: another utility!) run the
 [[manual go-live|Batch-Manual-GoLive]] process to get the batch and its issues
