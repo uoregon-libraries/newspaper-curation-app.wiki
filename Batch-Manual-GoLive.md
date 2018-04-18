@@ -13,7 +13,7 @@ at least for the UO workflow:
 - Update the batch's issues in the database to be ignored by setting their `ignored` field to 1
   - If you consistently set the batch status to "live" when you load batches
     into production, this is fairly easy in a single SQL statement:
-    - `UPDATE issues SET ignored=1 WHERE batch_id IN (SELECT id FROM batches WHERE status = 'live')`
+    - `UPDATE issues SET ignored=1, workflow_step = 'InProduction' WHERE batch_id IN (SELECT id FROM batches WHERE status = 'live')`
 
 If you have a dark archive process, you'll want to move the batches (the
 original batches in the "outgoing" folder, not the batches in production which
