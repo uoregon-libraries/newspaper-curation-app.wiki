@@ -1,10 +1,16 @@
 Newspaper Curation App - Installation
 ===
 
+Development
+---
+
+If you're developing on NCA, installation will differ from standing up a
+production server.  Please see our [[Development Guide]].
+
 Preliminary Setup
 ---
 
-You'll need:
+Manual installation has several prerequisites:
 
 - Go and some dependencies (see below)
 - Poppler Utils for PDF processing
@@ -30,8 +36,10 @@ full stack and configuration.
 Compile
 ---
 
-Compilation requires [Go](https://golang.org/dl/) 1.9 or later, golint, and
-[gb](https://getgb.io/).
+Compilation requires:
+- [Go](https://golang.org/dl/) 1.9 or later
+- [golint](https://github.com/golang/lint): `go get -u golang.org/x/lint/golint`
+- [gb](https://github.com/constabulary/gb): `go get -u github.com/constabulary/gb/...`
 
 The easiest way to compile is simply running `make` in the source directory.
 This will grab various Go packages the application requires, validate the
