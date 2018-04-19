@@ -16,8 +16,8 @@ Prerequisites
 If you choose not to compile locally, your system configuration will be
 simpler, but there are a few considerations:
 
-- Go is not Ruby / Python / PHP.  You aren't installing a systemwide runtime
-  or futzing with things like rbenv, virtualenv, composer, ....
+- Go is not Ruby / Python / PHP / node.  You aren't installing a systemwide
+  runtime or futzing with things like rbenv, nvm, virtualenv, composer, ....
 - Go doesn't even really require an install per se; you can just download the
   binary distribution, set up some environment variables, and use it.  No sudo,
   no /usr/bin polluting, no complex compiling from sources.

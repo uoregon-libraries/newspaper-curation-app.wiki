@@ -45,8 +45,8 @@ had TIFFs in this issue, the command would look like this:
 ### Pulling external titles
 
 The `pull-issue.sh` script is a good example of grabbing all but the JP2s of
-another site's issue and faking it as a PDF with a different MARC Org Code.
-You may have to tinker with the command some, but it should work for any live
+another site's issue and faking it as having been a born-digital upload.  You
+may have to tinker with the command some, but it should work for any live
 issues you may want to copy down for testing.
 
 ### Using UO's test issues
