@@ -89,8 +89,8 @@ site.
 
 ### Test Data
 
-You won't get far without setting up some test issues:
+You won't get far without setting up some test issues.  NCA has a rudimentary
+setup for grabbing issues from a live server and turning them into testable
+data for local use.
 
-**TODO: explain downloading a single issue from a production server and renaming it, etc.**
-
-For more details on testing, see the [[Testing]] page.
+The process is detailed on the [[Testing]] page.
