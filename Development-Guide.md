@@ -13,8 +13,8 @@ Prerequisites
 - [golint](https://github.com/golang/lint): `go get -u golang.org/x/lint/golint`
 - [gb](https://github.com/constabulary/gb): `go get -u github.com/constabulary/gb/...`
 
-If you choose not to compile locally, your system configuration will be
-simpler, but there are a few considerations:
+If you choose not to compile on your host machine, you will have a slightly
+simpler install, but there are a few considerations:
 
 - Go is not Ruby / Python / PHP / node.  You aren't installing a systemwide
   runtime or futzing with things like rbenv, nvm, virtualenv, composer, ....
@@ -23,10 +23,11 @@ simpler, but there are a few considerations:
   no /usr/bin polluting, no complex compiling from sources.
 - Same with go's dependencies - `go get ...` will install files in a space
   that's local to your user path, and everything "just works" typically
-- Vim (and other IDE) integrations usually require Go tools for code analysis, autocomplete, etc.
+- Vim (and other editors / IDEs) usually require Go tools to be installed
+  locally for code analysis, autocomplete, etc.
 - This repository doesn't have a deploy system for use inside containers; if
-  you want to compile inside the containers to avoid adding Go to your system:
-  - Mount your code into `/usr/local/src/nca` 
+  you want to compile inside the containers, it can be a little tricky:
+  - Mount your code into `/usr/local/src/nca`
   - Within the container, go to the `/usr/local/src/nca` directory for all commands like make, gofmt, etc.
   - Copy binary files into `/usr/local/nca`
 
