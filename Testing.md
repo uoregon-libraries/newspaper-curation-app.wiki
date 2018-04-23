@@ -7,7 +7,7 @@ Setup
 ---
 
 - Get NCA working via docker-compose (see our [[Development Guide]]; this whole
-  <s>brittle mess</s> test suite depends on testing on a docker-enabled system
+  <s>brittle mess</s> test suite depends on testing on a docker-enabled system)
 - Make sure your docker compose overrides mount `test/fakemount` as
   `/mnt/news`.  The override example is set up to do this, so just copying
   that, as explained in the development guide, will get you up and running.
