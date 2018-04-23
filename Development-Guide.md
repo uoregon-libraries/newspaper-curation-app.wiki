@@ -22,7 +22,7 @@ simpler install, but there are a few considerations:
   binary distribution, set up some environment variables, and use it.  No sudo,
   no /usr/bin polluting, no complex compiling from sources.
 - Same with go's dependencies - `go get ...` will install files in a space
-  that's local to your user path, and everything "just works" typically
+  that's local to your user path, and everything "just works"
 - Vim (and other editors / IDEs) usually require Go tools to be installed
   locally for code analysis, autocomplete, etc.
 - This repository doesn't have a deploy system for use inside containers; if
@@ -33,19 +33,25 @@ simpler install, but there are a few considerations:
 
 It's just a lot easier to use Go locally.  That said, PRs which make it easier
 to set up a "build box" type of container certainly would be appreciated.
+Better yet, it would be lovely to get a tool like `gin` integrated - except not
+a dead project, and something more customizable.  We'd want to validate code
+(possibly just to report as opposed to refusing to start the services), run
+`gb` rather than Go, recompile only when *.go or *.html files change, etc.
 
 ### Docker
 
-Install Docker CE (which should include docker-compose):
-https://docs.docker.com/install/.  As mentioned before, Docker is the preferred
-method for development.  Otherwise setup instructions would be incredibly
-complicated to handle installing and configuring RAIS, MariaDB, the legacy PHP
-suite, and Apache.  That doesn't even get into the lower-level libraries you'll
-need, like a very specific version of poppler-utils, openjpeg with PNG support,
-and so forth.
+Install [Docker CE](https://docs.docker.com/install/), which will give you the
+`docker` and `docker-compose` commands.
+
+As mentioned before, Docker is the preferred method for development.  Manual
+setup instructions would be incredibly complicated to handle installing and
+configuring RAIS, MariaDB, the legacy PHP suite, and Apache.  That doesn't even
+get into the lower-level libraries you'll need, like a very specific version of
+poppler-utils, openjpeg with PNG support, and so forth.
 
 If you choose not to use Docker, you're on your own.  Look at the docker files
-included in the repository, but don't expect things to "just work".
+included in the repository, and the service/deploy files under `rhel7`.  These
+are the *only* references for doing a manual installation.
 
 ### Application
 
@@ -83,7 +89,17 @@ fine for simple dev work), and that the live issues are found on
 `https://oregonnews.uoregon.edu`.  The live newspaper server is expected to
 have the legacy chronam JSON handlers, as described in [[Services]].
 
-After running `docker-compose up`, the application will be available at
+Next, pull all pre-built images:
+
+    docker-compose pull
+
+You can manually build the nca_app image, but pulling it from dockerhub will be
+far faster.  The docker-compose.override.yml-example file mounts
+locally-compiled binaries (as well as other mutable files like the html
+templates) into the container, so you really only need the image for its
+complex dependencies.
+
+Finally, run `docker-compose up`, and the application will be available at
 `$APP_URL/nca`.  Note that on the first run it will take a while to respond as
 the system is caching all known issues - including those on the defined live
 site.

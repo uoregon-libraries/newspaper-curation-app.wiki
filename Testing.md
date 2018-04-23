@@ -46,8 +46,8 @@ had TIFFs in this issue, the command would look like this:
 
 The `pull-issue.sh` script is a good example of grabbing all but the JP2s of
 another site's issue and faking it as having been a born-digital upload.  You
-may have to tinker with the command some, but it should work for any live
-issues you may want to copy down for testing.
+may have to tinker with the command some, but it should be easily modified to
+copy any live issues you may want to test.
 
 ### Using UO's test issues
 
@@ -79,6 +79,9 @@ directory has issues, you're ready to actually use the data:
   the files in `test/sources` into `test/fakemount`.  Assuming the folder names
   are correct in `test/sources`, the layout will be correct in
   `test/fakemount`.
+  - `reset.sh` requires the stack to be up and running.  It's exceedingly naive
+    in its approach to ensuring the database is in a good "starting" state.  If
+    the script fails, make sure to start up your stack first.
 - Look at the Uploads section of the NCA web app - you should see whatever
   issues you've put in for testing, and you can queue them for processing
 - Queue issues, make sure the "workers" container doesn't throw up
