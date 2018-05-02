@@ -1,4 +1,5 @@
-Documentation:
+Documentation
+---
 
 - [[Home]]
 - [[Glossary]]
@@ -11,7 +12,8 @@ Documentation:
 - [[Workflow Overview]]
 - [[Workflow (Technical)|Workflow-Technical]]
 
-Contributors:
+Contributing
+---
 
 - [[Development Guide]]
 - [[Testing]]
