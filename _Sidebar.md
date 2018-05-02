@@ -1,5 +1,6 @@
 Documentation:
 
+- [[Home]]
 - [[Glossary]]
 - [[Installation]]
 - [[Server Setup]]
