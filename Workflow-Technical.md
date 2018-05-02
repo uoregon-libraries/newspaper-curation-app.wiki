@@ -52,7 +52,12 @@ available in the workflow for metadata entry.
 
 The bulk upload queue tool (compiled to `bin/bulk-issue-queue`) can be used to
 push all issues of a given type (scan vs. born digital) and issue key into the
-workflow as if they'd be queued from the web app.
+workflow as if they'd been queued from the web app.  This tool should only be
+run when people aren't using the NCA queueing front-end, as it will queue
+things faster than the NCA cache will be updated, which can lead to NCA's web
+view being out of sync with reality.  The data will be intact, but it can be
+confusing.  Also note that for scanned issues, this tool can take a long time
+because it verifies the DPI of all images embedded in PDFs.
 
 Derivative Processing
 ---
