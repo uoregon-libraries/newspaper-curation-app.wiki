@@ -10,7 +10,7 @@ Fixing issues
 - Delete the METS file
 - Clear batch ID
 - Assign some kind of rejection_notes value
-- Update workflow step to NeedsMetadata
+- Update workflow step to 'ReadyForMetadataEntry'
 
 Fixing the batch
 ---
