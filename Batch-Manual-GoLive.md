@@ -1,11 +1,9 @@
-Manually Flagging Batches as Live
-===
-
-Once the batch has been approved in staging, the following steps must be taken,
+Once a batch has been approved in staging, the following steps must be taken,
 at least for the UO workflow:
 
 - Make sure the batch has a valid `tagmanifest-sha256.txt` file
 - Copy the batch (sans TIFFs) to the newspaper batch network store
+  - e.g.: ` `
 - Load the batch into production via the chronam / ONI `load_batch` admin command
 - Remove the batch from staging via the chronam / ONI `purge_batch` admin command
   - If your staging system mirrors production data, reload the batch from its live location
@@ -19,6 +17,9 @@ If you have a dark archive process, you'll want to move the batches (the
 original batches in the "outgoing" folder, not the batches in production which
 don't have TIFFs) to the dark archive location.  After this, you can delete the
 batches from the "outgoing" folder.
+
+Once all this is done, you should update the batch status to `live_done` to
+indicate there is nothing else to do.
 
 Once you're reasonably confident the batches are live, safely archived, backed
 up, etc., you can *remove the workflow folders*.  This isn't automated
@@ -35,5 +36,18 @@ fix if you have the metadata for all the issues.  It will likely be tedious to
 pull the batch and move all the issues into the workflow again, but a lot less
 tedious than fixing the batch without the data in the database.
 
-Once all this is done, you should update the batch status to `live_done` to
-indicate there is nothing else to do.
+A simple way to export all locations which are safe to remove would be
+something like this (after updating batches to be `live_done`):
+
+    SELECT i.location
+      FROM issues i
+      JOIN batches b ON (i.batch_id = b.id)
+    WHERE
+      i.ignored = 1 AND b.status = 'live_done' AND i.location <> ''
+
+Then update the same data to remove the location:
+
+    UPDATE issues SET location = ''
+    WHERE ignored = 1 AND location <> '' AND batch_id IN (
+      SELECT id FROM batches WHERE status = 'live_done'
+    )
