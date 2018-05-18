@@ -90,6 +90,14 @@ Additionally, if derivatives do need to be forcibly regenerated, it's possible
 manipulation should never be necessary, but it is an option if something very
 unexpected happens.
 
+Error Reports
+---
+
+If an issue has some kind of problem which cannot be fixed with metadata entry,
+the metadata person will report an error.  Once an error is reported, the issue
+will be hidden from the NCA UI and a developer will have to fix the problem
+somewhat manually.  See [[Fixing Flagged Workflow Issues]].
+
 Post-Metadata / Batch Generation
 ---
 
