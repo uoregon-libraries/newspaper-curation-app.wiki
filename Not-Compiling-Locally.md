@@ -1,0 +1,24 @@
+Why it's best to compile NCA locally:
+
+- Go is not Ruby / Python / PHP / node.  You aren't installing a systemwide
+  runtime or futzing with things like rbenv, nvm, virtualenv, composer, ....
+- Go doesn't even really require an install per se; you can choose to download
+  the binary distribution, set up some environment variables, and use it.  No
+  sudo, no /usr/bin polluting, no complex compiling from sources.
+- Same with go's dependencies - `go get ...` will install files in a space
+  that's local to your user path, and everything "just works"
+- Vim (and other editors / IDEs) usually require Go tools to be installed
+  locally for code analysis, autocomplete, etc.
+- This repository doesn't have a deploy system for use inside containers; if
+  you want to compile inside the containers, it can be a little tricky:
+  - Mount your code into `/usr/local/src/nca`
+  - Within the container, go to the `/usr/local/src/nca` directory for all commands like make, gofmt, etc.
+  - Copy binary files into `/usr/local/nca`
+
+It's just a lot easier to use Go locally.  That said, PRs which make it easier
+to set up a "build box" type of container certainly would be appreciated.
+Better yet, it would be lovely to get a tool like `gin` integrated - except not
+a dead project, and something more customizable.  We'd want to validate code
+(possibly just to report as opposed to refusing to start the services), run
+`gb` rather than Go, recompile only when *.go or *.html files change, etc.
+
