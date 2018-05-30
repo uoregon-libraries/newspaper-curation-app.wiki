@@ -12,6 +12,8 @@ Prerequisites
 - [Go](https://golang.org/dl/) 1.9 or later
 - [golint](https://github.com/golang/lint): `go get -u golang.org/x/lint/golint`
 - [gb](https://github.com/constabulary/gb): `go get -u github.com/constabulary/gb/...`
+- Set up your `GOPATH`: https://golang.org/doc/code.html#GOPATH
+  - Add `$GOPATH/bin` to your path, or else tools like gb and golint will need to be copied into your path
 
 If you choose not to compile on your host machine, you will have a slightly
 simpler install, but there are a few considerations: [[Not Compiling Locally]].
@@ -33,7 +35,7 @@ are the *only* references for doing a manual installation.
 
 ### Application
 
-Grab the NCA repository: 
+#### Grab the NCA repository
 
     git clone git@github.com:uoregon-libraries/newspaper-curation-app.git nca
     cd nca
@@ -42,7 +44,7 @@ You don't have to specify "nca" as the destination; I just find it easier to
 use than the full name.  When reading the documentation, if you don't call it
 "nca", make sure you mentally replace references to that directory / app name.
 
-Copy some docker configuration:
+#### Copy docker configuration
 
     cp docker-compose.override.yml-example docker-compose.override.yml
 
@@ -67,7 +69,14 @@ fine for simple dev work), and that the live issues are found on
 `https://oregonnews.uoregon.edu`.  The live newspaper server is expected to
 have the legacy chronam JSON handlers, as described in [[Services]].
 
-Next, pull all pre-built images:
+#### Compile
+
+    make
+
+Binaries have to be built before starting up docker if you are mounting them
+into the container.
+
+#### Pull all pre-built images
 
     docker-compose pull
 
@@ -77,7 +86,9 @@ locally-compiled binaries (as well as other mutable files like the html
 templates) into the container, so you really only need the image for its
 complex dependencies.
 
-Finally, run `docker-compose up`, and the application will be available at
+#### Start the stack
+
+Run `docker-compose up`, and the application will be available at
 `$APP_URL/nca`.  Note that on the first run it will take a while to respond as
 the system is caching all known issues - including those on the defined live
 site.
