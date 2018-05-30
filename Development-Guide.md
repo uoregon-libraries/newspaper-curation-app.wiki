@@ -4,7 +4,7 @@ Development in NCA
 It is assumed developers will use Docker for the stack, other than the
 relatively simple process of compiling binaries.
 
-Prerequisites
+Requirements / Setup
 ---
 
 ### Local compilation (recommended)
@@ -100,3 +100,26 @@ setup for grabbing issues from a live server and turning them into testable
 data for local use.
 
 The process is detailed on the [[Testing]] page.
+
+Coding
+---
+
+All source code lives under `src/` and is broken up by "local" packages (see
+gb's description of this if you're unfamiliar).  Everything which compiles into
+a standalone binary lives in `src/cmd/`.  Comprehensive documentation exists
+only in the source code, but can be viewed with `gb doc`; e.g.:
+
+    # Read the entire "issuefinder" package's documentation
+    gb doc issuefinder
+
+    # Read the Finder type's documentation
+    gb doc issuefinder Finder
+
+### Validation
+
+`make` will do basic linting and then compile the code if there were no
+compiliation / linter errors.
+
+There are a few unit tests which can be executed via `gb test`.  Coverage is
+spotty at best, but some level of sanity-checking does exist.  More
+comprehensive end-to-end testing is explained in the [[Testing]] page.
