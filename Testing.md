@@ -67,6 +67,10 @@ available to help get you started if you need it.
 Test
 ---
 
+**You need to install the UO gopkg project for this to work**:
+
+    go get -u github.com/uoregon-libraries/gopkg/...
+
 *Note that most shell scripts you'll run need sudo - they assume docker is
 controlling your files, which means you need to be root to change them.  The
 scripts actually switch ownership back to whatever `whoami` evaluates to.*
