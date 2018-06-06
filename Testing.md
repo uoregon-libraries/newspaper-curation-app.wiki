@@ -88,6 +88,10 @@ Test
 controlling your files, which means you need to be root to change them.  The
 scripts actually switch ownership back to whatever `whoami` evaluates to.*
 
+***Another Note***: You can manually run the `makemine.sh` script occasionally if you
+need to look at the data that's owned by root.  This script is called by the
+other scripts and is an encapsulated way to just change ownership quickly.
+
 Once you have the titles and MOCs set up in the front-end, and your `sources`
 directory has issues, you're ready to actually use the data:
 
@@ -114,6 +118,9 @@ directory has issues, you're ready to actually use the data:
     rename.
   - `make-older.sh` will fake the files' age so the issues can be processed in
     the app without the "too new" warning.
+  - *Wait*.  It takes a few minutes for the workers to scan for page reviews
+    (you can watch them via `docker-compose logs -f workers`), and then a few
+    more for the web cache to get updated.
 - Enter metadata, review metadata, and fire off a batch when ready
   - Queueing a batch through docker:
     - `docker-compose exec workers /usr/local/nca/bin/queue-batches -c ./settings`
