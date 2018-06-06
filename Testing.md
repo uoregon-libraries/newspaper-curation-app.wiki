@@ -112,10 +112,8 @@ directory has issues, you're ready to actually use the data:
   - If an issue was scanned, it will have derivatives build and get put into
     the workflow area, `test/fakemount/workflow`
 - Fake-process the page-review issues:
-  - `rename-page-review.sh` spits out a bunch of bash commands which will
-    rename the page-review issues.  You can pipe the output directly into bash
-    or run commands more selectively in order to choose specific issues to
-    rename.
+  - `rename-page-review.sh` assumes all born-digital issues' pages are in order
+    and just names them in the correct format (0001.pdf, 0002.pdf, etc.)
   - `make-older.sh` will fake the files' age so the issues can be processed in
     the app without the "too new" warning.
   - *Wait*.  It takes a few minutes for the workers to scan for page reviews
