@@ -139,3 +139,29 @@ compiliation / linter errors.
 There are a few unit tests which can be executed via `gb test`.  Coverage is
 spotty at best, but some level of sanity-checking does exist.  More
 comprehensive end-to-end testing is explained in the [[Testing]] page.
+
+### Edit + Compile + Test Loop
+
+Here's a nice shortcut one can use to speed up the process since, unlike PHP,
+this project requires compilation before it starts up:
+
+    alias dc='docker-compose'
+    make fast
+    dc restart web proxy workers
+    dc logs -f web proxy workers
+
+The alias just makes it easier to work with docker in general, and can be put
+into a `.bash_aliases` file or similar.
+
+### General Development Notes
+
+- If you make a database schema change (e.g., a new migration), or other major
+  changes (e.g., changing your `docker-compose.override.yml` file), you should
+  bring the whole stack down and back up
+- If things seem "weird", bring the whole stack down and back up
+- Only run `make fast` for quick test loops, as it skips static analysis
+  validations like code formatting and linting
+- Run `make clean` if you don't trust what you're seeing; it'll remove all
+  cached compiler output
+- Run `make cleanall` if you may have manually edited vendored code; it will
+  force a re-fetching of all external dependencies
