@@ -86,22 +86,6 @@ locally-compiled binaries (as well as other mutable files like the html
 templates) into the container, so you really only need the image for its
 complex dependencies.
 
-#### Keeping up-to-date
-
-    # Grab the latest NCA code from github
-    git pull --prune
-
-    # Rebuild the apache image from scratch
-    docker rmi nca_apache
-    docker-compose build apache
-
-**Note**: Rebuilding the apache image from scratch takes some time, and you can
-skip this step most of the time, but bear in mind that this service runs the
-legacy PHP application.  As pieces of that app migrate into the main NCA
-codebase, they'll be removed from the legacy app, and if you don't rebuild the
-apache container from time to time, NCA and the legacy code will get out of
-sync.
-
 #### Start the stack
 
 Run `docker-compose up`, and the application will be available at
