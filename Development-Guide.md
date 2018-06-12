@@ -24,9 +24,8 @@ Install [Docker CE](https://docs.docker.com/install/), which will give you the
 `docker` and `docker-compose` commands.
 
 As mentioned before, Docker is the preferred method for development.  Manual
-setup instructions would be incredibly complicated to handle installing and
-configuring RAIS, MariaDB, the legacy PHP suite, and Apache.  That doesn't even
-get into the lower-level libraries you'll need, like a very specific version of
+setup instructions would be needlessly complicated to handle installing the
+lower-level libraries you'll need, like a very specific version of
 poppler-utils, openjpeg with PNG support, and so forth.
 
 If you choose not to use Docker, you're on your own.  Look at the docker files
@@ -50,7 +49,8 @@ use than the full name.  When reading the documentation, if you don't call it
 
 The override file specifies useful things like automatically mounting your
 local binaries to speed up the edit+compile+test loop, mounting in your local
-templates and static files, mapping the Apache port to your localhost, etc.
+templates and static files, mapping the proxy service's port, and running in
+debug mode.
 
     cp env-example .env
     vim .env
