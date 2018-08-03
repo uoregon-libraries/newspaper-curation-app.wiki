@@ -11,7 +11,7 @@ Fixing issues
 - Clear batch ID
 - Assign some kind of rejection_notes value
 - Update workflow step to 'ReadyForMetadataEntry'
-- Consider clearing out all workflow ownership data to avoid the issue appearing to be "lost"
+- Consider clearing out all workflow ownership data to avoid the issue appearing to be "lost" after save & queue actions
 
 Fixing the batch
 ---
