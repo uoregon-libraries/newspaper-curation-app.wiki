@@ -19,7 +19,8 @@ at least for the UO workflow:
 If you have a dark archive process, you'll want to move the batches (the
 original batches in the "outgoing" folder, not the batches in production which
 don't have TIFFs) to the dark archive location.  After this, you can delete the
-batches from the "outgoing" folder.
+batches from the "outgoing" folder.  You should update the `location` field on
+the batches to be empty since they'll no longer be local.
 
 Once all this is done, you should update the batch status to `live_done` to
 indicate there is nothing else to do, and set the `archived_at` date so you can
@@ -34,10 +35,11 @@ a way to indicate the issue described in the database no longer exists.  It's
 on the live site, and therefore NCA, as a workflow processor, should no longer
 consider it a local issue.
 
-The UO dark archive process, for instance, would be:
+The UO dark archive process is a bit different, deferring the move to the dark archive:
 
 - Move batches to the "holding tank" (a location where we put items that are
   ready for transfer to the dark archive)
+- In the database, set batch `location` to empty, set `status` to `live_done`
 - When enough batches are moved, run the script that handles the move to the
   dark archive (this script does things like checksumming files to be extra
   sure the dark archive gets what we expect)
