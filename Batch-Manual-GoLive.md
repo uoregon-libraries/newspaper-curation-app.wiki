@@ -8,6 +8,9 @@ at least for the UO workflow:
 - Remove the batch from staging via the chronam / ONI `purge_batch` admin command
   - If your staging system mirrors production data, reload the batch from its live location
 - Update the batch in the database so its status is "live"
+- Update the batch in the database so its `went_live_at` date is valid (this is
+  optional but can be useful to help track on the gap between prepping a batch
+  and actually loading it)
 - Update the batch's issues in the database to be ignored by setting their `ignored` field to 1
   - If you consistently set the batch status to "live" when you load batches
     into production, this is fairly easy in a single SQL statement:
@@ -19,7 +22,8 @@ don't have TIFFs) to the dark archive location.  After this, you can delete the
 batches from the "outgoing" folder.
 
 Once all this is done, you should update the batch status to `live_done` to
-indicate there is nothing else to do.
+indicate there is nothing else to do, and set the `archived_at` date so you can
+roughly guess at when the workflow folders are no longer needed.
 
 Once you're reasonably confident the batches are live, safely archived, backed
 up, etc., you can *remove the workflow folders*.  This isn't automated
@@ -29,6 +33,16 @@ these as well as updating the database so that the issue location is empty, as
 a way to indicate the issue described in the database no longer exists.  It's
 on the live site, and therefore NCA, as a workflow processor, should no longer
 consider it a local issue.
+
+The UO dark archive process, for instance, would be:
+
+- Move batches to the "holding tank" (a location where we put items that are
+  ready for transfer to the dark archive)
+- When enough batches are moved, run the script that handles the move to the
+  dark archive (this script does things like checksumming files to be extra
+  sure the dark archive gets what we expect)
+- Update the batch's `archived_at` date
+- About four weeks after the `archived_at` date, delete workflow folders
 
 However, don't remove the database records if you don't have a really good
 reason to do so.  If the batch turns out to be bad, it'll be a lot easier to
