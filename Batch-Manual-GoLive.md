@@ -29,7 +29,8 @@ tank" until we have enough data to warrant a transfer:
   safe and backed up:
   - Find batch ids that are now considered safely archived:
     - `SELECT id FROM batches WHERE status = 'live' AND archived_at < DATE_SUB(NOW(), INTERVAL 4 WEEK)`
-    - This list of ids would be used in the below "in" clauses, e.g., `... IN (1, 2, 3)`
+    - This list of ids would be used in the below "in" clauses, e.g., if the id
+      list included "1", "2", and "3", you would replace `IN (...)` with `IN (1, 2, 3)`
   - Delete workflow folders.  This is very manual right now, but you can get a
     list of folders which are safe to delete with some SQL:
     - `SELECT i.location FROM issues i WHERE i.ignored = 1 AND i.location <> '' AND batch_id IN (...)`
