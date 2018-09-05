@@ -27,22 +27,19 @@ tank" until we have enough data to warrant a transfer:
 - Update the batch's `archived_at` date
 - About four weeks after the `archived_at` date, we expect the dark archive is
   safe and backed up:
-  - Delete workflow folders (see below)
+  - Delete workflow folders.  This is very manual right now, but you can get a
+    list of folders which are safe to delete with some SQL:
+    - `SELECT i.location
+        FROM issues i
+        JOIN batches b ON (i.batch_id = b.id)
+      WHERE
+        i.ignored = 1 AND i.location <> '' AND
+        b.status = 'live' AND b.archived_at < DATE_SUB(NOW(), INTERVAL 4 WEEK);`
   - Set the batch status to `live_done`
   - Clear the issues' locations (see below)
   - We *do not* remove the database records.  They take up very little space
     and act as a nice paper trail or even a way to rebuild a batch's metadata
     in an emergency.
-
-There is no automated way to delete the workflow folders.  You can export a
-list of locations which are safe to delete via SQL like this:
-
-    SELECT i.location
-      FROM issues i
-      JOIN batches b ON (i.batch_id = b.id)
-    WHERE
-      i.ignored = 1 AND i.location <> '' AND
-			b.status = 'live' AND b.archived_at < DATE_SUB(NOW(), INTERVAL 4 WEEK);
 
 Clearing purged issues' locations is fairly simple:
 
