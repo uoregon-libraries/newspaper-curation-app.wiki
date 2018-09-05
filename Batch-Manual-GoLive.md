@@ -16,54 +16,37 @@ at least for the UO workflow:
     into production, this is fairly easy in a single SQL statement:
     - `UPDATE issues SET ignored=1, workflow_step = 'InProduction' WHERE batch_id IN (SELECT id FROM batches WHERE status = 'live')`
 
-If you have a dark archive process, you'll want to move the batches (the
-original batches in the "outgoing" folder, not the batches in production which
-don't have TIFFs) to the dark archive location.  After this, you can delete the
-batches from the "outgoing" folder.  You should update the `location` field on
-the batches to be empty since they'll no longer be local.
+We also have a dark archive process.  We move issues to a dark archive "holding
+tank" until we have enough data to warrant a transfer:
 
-Once all this is done, you should update the batch status to `live_done` to
-indicate there is nothing else to do, and set the `archived_at` date so you can
-roughly guess at when the workflow folders are no longer needed.
-
-Once you're reasonably confident the batches are live, safely archived, backed
-up, etc., you can *remove the workflow folders*.  This isn't automated
-currently, so you'll have to get an export from the database of the `location`
-field for all issues you wish to remove from the filesystem.  You should delete
-these as well as updating the database so that the issue location is empty, as
-a way to indicate the issue described in the database no longer exists.  It's
-on the live site, and therefore NCA, as a workflow processor, should no longer
-consider it a local issue.
-
-The UO dark archive process is a bit different, deferring the move to the dark archive:
-
-- Move batches to the "holding tank" (a location where we put items that are
-  ready for transfer to the dark archive)
-- In the database, set batch `location` to empty, set `status` to `live_done`
-- When enough batches are moved, run the script that handles the move to the
-  dark archive (this script does things like checksumming files to be extra
-  sure the dark archive gets what we expect)
+- Move batches to the "holding tank" (original batches with the TIFFs, from the
+  "ready for ingest" location, e.g., `/mnt/news/outgoing`)
+- In the database, set batches' `location` to empty ('')
+- When enough batches are in the holding tank, run the script that handles the
+  move to the dark archive
 - Update the batch's `archived_at` date
-- About four weeks after the `archived_at` date, delete workflow folders
+- About four weeks after the `archived_at` date, we expect the dark archive is
+  safe and backed up:
+  - Delete workflow folders (see below)
+  - Set the batch status to `live_done`
+  - Clear the issues' locations (see below)
+  - We *do not* remove the database records.  They take up very little space
+    and act as a nice paper trail or even a way to rebuild a batch's metadata
+    in an emergency.
 
-However, don't remove the database records if you don't have a really good
-reason to do so.  If the batch turns out to be bad, it'll be a lot easier to
-fix if you have the metadata for all the issues.  It will likely be tedious to
-pull the batch and move all the issues into the workflow again, but a lot less
-tedious than fixing the batch without the data in the database.
-
-A simple way to export all locations which are safe to remove would be
-something like this (after updating batches to be `live_done`):
+There is no automated way to delete the workflow folders.  You can export a
+list of locations which are safe to delete via SQL like this:
 
     SELECT i.location
       FROM issues i
       JOIN batches b ON (i.batch_id = b.id)
     WHERE
-      i.ignored = 1 AND b.status = 'live_done' AND i.location <> ''
+      i.ignored = 1 AND i.location <> '' AND
+			b.status = 'live' AND b.archived_at < DATE_SUB(NOW(), INTERVAL 4 WEEK);
 
-Then update the same data to remove the location:
+Clearing purged issues' locations is fairly simple:
 
     UPDATE issues SET location = ''
     WHERE ignored = 1 AND location <> '' AND batch_id IN (
-      SELECT id FROM batches WHERE status = 'live_done'
+      SELECT id FROM batches WHERE status = 'live_done' AND archived_at < DATE_SUB(NOW(), INTERVAL 4 WEEK)
     )
