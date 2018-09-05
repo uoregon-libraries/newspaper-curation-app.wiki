@@ -11,6 +11,9 @@ Setup / Usage
 - [[Using NCA]]
 - [[Workflow Overview]]
 - [[Workflow (Technical)|Workflow-Technical]]
+  - [[Fixing Flagged Workflow Issues]]
+  - [[Manually Fixing Batches|Batch-Manual-Fix]]
+  - [[Manually Pushing Batches Live|Batch-Manual-GoLive]]
 
 Contributing
 ---
