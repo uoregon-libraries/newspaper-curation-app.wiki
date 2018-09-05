@@ -27,23 +27,15 @@ tank" until we have enough data to warrant a transfer:
 - Update the batch's `archived_at` date
 - About four weeks after the `archived_at` date, we expect the dark archive is
   safe and backed up:
+  - Find batch ids that are now considered safely archived:
+    - `SELECT id FROM batches WHERE status = 'live' AND archived_at < DATE_SUB(NOW(), INTERVAL 4 WEEK)`
+    - This list of ids would be used in the below "in" clauses, e.g., `... IN (1, 2, 3)`
   - Delete workflow folders.  This is very manual right now, but you can get a
     list of folders which are safe to delete with some SQL:
-    - `SELECT i.location
-        FROM issues i
-        JOIN batches b ON (i.batch_id = b.id)
-      WHERE
-        i.ignored = 1 AND i.location <> '' AND
-        b.status = 'live' AND b.archived_at < DATE_SUB(NOW(), INTERVAL 4 WEEK);`
-  - Set the batch status to `live_done`
-  - Clear the issues' locations (see below)
-  - We *do not* remove the database records.  They take up very little space
-    and act as a nice paper trail or even a way to rebuild a batch's metadata
-    in an emergency.
-
-Clearing purged issues' locations is fairly simple:
-
-    UPDATE issues SET location = ''
-    WHERE ignored = 1 AND location <> '' AND batch_id IN (
-      SELECT id FROM batches WHERE status = 'live_done' AND archived_at < DATE_SUB(NOW(), INTERVAL 4 WEEK)
-    )
+    - `SELECT i.location FROM issues i WHERE i.ignored = 1 AND i.location <> '' AND batch_id IN (...)`
+  - Set the batch status to `live_done` once issues are removed from disk:
+    - `UPDATE batches SET status = 'live_done' WHERE status = 'live' AND batch_id IN (...)`
+  - Clear the issues' locations:
+    - `UPDATE issues SET location = '' WHERE batch_id IN (...)`
+  - *Do not* remove the database records.  They use very little space and act
+    as a nice paper trail or even a way to rebuild batch metadata in a pinch.
