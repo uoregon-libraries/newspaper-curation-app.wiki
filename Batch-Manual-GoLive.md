@@ -7,10 +7,11 @@ at least for the UO workflow:
 - Load the batch into production via the chronam / ONI `load_batch` admin command
 - Remove the batch from staging via the chronam / ONI `purge_batch` admin command
   - If your staging system mirrors production data, reload the batch from its live location
-- Update the batch in the database so its status is "live"
-- Update the batch in the database so its `went_live_at` date is valid (this is
-  optional but can be useful to help track on the gap between prepping a batch
-  and actually loading it)
+- Update the batch in the database so its status is "live" and its
+  `went_live_at` date is (relatively) accurate.  The `went_live_at` field is
+  technically optional, but can be helpful to track the gap between prepping a
+  batch and actually loading it.
+  - For example: `UPDATE batches SET status = 'live', went_live_at = NOW() WHERE name = 'BasaltVampireTramplingCrabgrass' AND id = 32 AND status = 'qc_ready'`
 - Update the batch's issues in the database to be ignored by setting their `ignored` field to 1
   - If you consistently set the batch status to "live" when you load batches
     into production, this is fairly easy in a single SQL statement:
