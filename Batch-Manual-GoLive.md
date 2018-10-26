@@ -2,8 +2,17 @@ Once a batch has been approved in staging, the following steps must be taken,
 at least for the UO workflow:
 
 - Make sure the batch has a valid `tagmanifest-sha256.txt` file
-- Copy the batch (sans TIFFs) to the newspaper batch network store
-  - e.g.: ` `
+- Copy the batch (sans TIFFs) to the newspaper batch network store, e.g.:
+  ```bash
+  # $src is something like /mnt/news/outgoing/batch_washingtoncountycooperativelibraryservice_20180918BasaltVampireTramplingCrabgrass_ver01
+  # $dest_batch is something like /mnt/production/batch_washingtoncountycooperativelibraryservice_20180918BasaltVampireTramplingCrabgrass_ver01
+  rsync -av flags --delete \
+  --exclude="*.tif" --exclude="*.tiff" --exclude="*.TIF" --exclude="*.TIFF" \
+  --exclude="master/" \
+  --exclude="master.tar.bz" \
+  $src/ $dest_batch
+  ```
+
 - Load the batch into production via the chronam / ONI `load_batch` admin command
 - Remove the batch from staging via the chronam / ONI `purge_batch` admin command
   - If your staging system mirrors production data, reload the batch from its live location
