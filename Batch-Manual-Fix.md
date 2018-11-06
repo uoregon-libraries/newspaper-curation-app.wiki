@@ -166,5 +166,5 @@ cd /usr/local/nca
 
 Reload into staging if you want to double-check the batch, or if you're
 confident the first round of quality control caught all issues, load to
-production.  This document won't cover that process.  See [[Batch Manual
-GoLive]] for details of loading a batch into production.
+production.  This document won't cover that process.  See
+[[Batch Manual GoLive]] for details of loading a batch into production.
