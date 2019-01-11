@@ -106,7 +106,16 @@ page 19 and 20 are out of order".
 Load into staging / production / wherever
 ---
 
-Reload into staging if you want to double-check the batch, or if you're
-confident the first round of quality control caught all issues, load to
-production.  This document won't cover that process.  See
+Rebuild the batch with the issues that still remain:
+
+```bash
+### [On the NCA server] ###
+
+cd /usr/local/nca
+./requeue-batch -c ./settings --batch-id 29
+```
+
+Once it's rebuilt, you can reload into staging if you want to double-check the
+batch, or if you're confident the first round of quality control caught all
+issues, load to production.  This document won't cover that process.  See
 [[Batch Manual GoLive]] for details of loading a batch into production.

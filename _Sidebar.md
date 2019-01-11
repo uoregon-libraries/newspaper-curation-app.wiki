@@ -12,7 +12,7 @@ Setup / Usage
 - [[Workflow Overview]]
 - [[Workflow (Technical)|Workflow-Technical]]
   - [[Fixing Flagged Workflow Issues]]
-  - [[Manually Fixing Batches|Batch-Manual-Fix]]
+  - [[Fixing Batches]]
   - [[Manually Pushing Batches Live|Batch-Manual-GoLive]]
 
 Contributing
