@@ -1,10 +1,6 @@
 Manually Fixing Batches
 ===
 
-**NOTE**: The tool used to fix batches is currently somewhat experimental.  If
-you would prefer to fix manually (not recommended, as it's far more error-prone
-than the tool), see [[Batch-Manual-Fix-Hardcore]].
-
 Install
 ---
 
