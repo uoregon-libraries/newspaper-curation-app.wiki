@@ -9,11 +9,10 @@ Requirements / Setup
 
 ### Local compilation (recommended)
 
-- [Go](https://golang.org/dl/) 1.9 or later
+- [Go](https://golang.org/dl/) 1.11 or later
 - [golint](https://github.com/golang/lint): `go get -u golang.org/x/lint/golint`
-- [gb](https://github.com/constabulary/gb): `go get -u github.com/constabulary/gb/...`
 - Set up your `GOPATH`: https://golang.org/doc/code.html#GOPATH
-  - Add `$GOPATH/bin` to your path, or else tools like gb and golint will need to be copied into your path
+  - Add `$GOPATH/bin` to your path
 
 If you choose not to compile on your host machine, you will have a slightly
 simpler install, but there are a few considerations: [[Not Compiling Locally]].
@@ -76,15 +75,22 @@ have the legacy chronam JSON handlers, as described in [[Services]].
 Binaries have to be built before starting up docker if you are mounting them
 into the container.
 
-#### Pull all pre-built images
+#### Get all images
 
+    docker-compose build
     docker-compose pull
 
-You can manually build the nca_app image, but pulling it from dockerhub will be
-far faster.  The docker-compose.override.yml-example file mounts
-locally-compiled binaries (as well as other mutable files like the html
-templates) into the container, so you really only need the image for its
-complex dependencies.
+Building the NCA application image will take a long time.  Grab some coffee.
+And maybe a nap....
+
+Note that once it's been built, further builds will be quick as docker will
+cache the expensive operations (compiling custom versions of poppler and
+openjpeg) and only update what has changed (e.g., NCA source code).
+
+*(Note that you can often just run `docker-compose pull`, grabbing the latest
+published NCA application image.  This is **potentially risky**, however, as
+it's sometimes out-of-date with the github repository, especially the "develop"
+branch)*
 
 #### Start the stack
 
@@ -104,23 +110,23 @@ The process is detailed on the [[Testing]] page.
 Coding
 ---
 
-All source code lives under `src/` and is broken up by "local" packages (see
-gb's description of this if you're unfamiliar).  Everything which compiles into
-a standalone binary lives in `src/cmd/`.  Comprehensive documentation exists
-only in the source code, but can be viewed with `gb doc`; e.g.:
+All source code lives under `src/` and is broken up by "local" packages.
+Everything which compiles into a standalone binary lives in `src/cmd/`.
+Comprehensive documentation exists only in the source code, but can be viewed
+with `go doc`; e.g.:
 
     # Read the entire "issuefinder" package's documentation
-    gb doc issuefinder
+    go doc ./src/issuefinder
 
     # Read the Finder type's documentation
-    gb doc issuefinder Finder
+    go doc ./src/issuefinder Finder
 
 ### Validation
 
 `make` will do basic linting and then compile the code if there were no
 compiliation / linter errors.
 
-There are a few unit tests which can be executed via `gb test`.  Coverage is
+There are a few unit tests which can be executed via `make test`.  Coverage is
 spotty at best, but some level of sanity-checking does exist.  More
 comprehensive end-to-end testing is explained in the [[Testing]] page.
 
@@ -147,5 +153,5 @@ into a `.bash_aliases` file or similar.
   validations like code formatting and linting
 - Run `make clean` if you don't trust what you're seeing; it'll remove all
   cached compiler output
-- Run `make cleanall` if you may have manually edited vendored code; it will
-  force a re-fetching of all external dependencies
+- Run `make distclean` if you want to delete all cached / downloaded
+  dependencies.  This should rarely be necessary, if ever.

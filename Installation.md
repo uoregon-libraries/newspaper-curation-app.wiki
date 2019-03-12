@@ -39,7 +39,6 @@ Compile
 Compilation requires:
 - [Go](https://golang.org/dl/) 1.9 or later
 - [golint](https://github.com/golang/lint): `go get -u golang.org/x/lint/golint`
-- [gb](https://github.com/constabulary/gb): `go get -u github.com/constabulary/gb/...`
 
 The easiest way to compile is simply running `make` in the source directory.
 This will grab various Go packages the application requires, validate the
