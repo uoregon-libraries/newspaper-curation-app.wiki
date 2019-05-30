@@ -45,6 +45,12 @@ issue's filenames need to be in the format `dddd.pdf`; e.g., `0001.pdf`,
 `0002.pdf`, etc.  Until issues are renamed in this way, the job runner will not
 pick them up.
 
+**Note**: if issue folders are deleted from the page review location for any
+reason, they must be cleaned up manually: [[Fixing Page Review Deletions]].  Once
+NCA is tracking uploads, deleting them outside the system will cause error logs
+to go a bit haywire, and the issues can't be re-uploaded since NCA will believe
+they quasi-exist.
+
 For scanned issues, since they are in-house for us, it is assumed they're already
 going to be properly named (`dddd.tif` and `dddd.pdf`) and ordered, so after
 being queued, they get moved and processed for derivatives, then they're
