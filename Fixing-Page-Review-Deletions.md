@@ -51,7 +51,7 @@ Delete master backups?
 If the issues are completely ruined and the master backups are known to be bad, you should delete them.  Get their locations from the database:
 
 ```sql
-SELECT master_backup_location FROM issues WHERE id IN (9241,9750,9971,9091,8529,9342);
+SELECT master_backup_location FROM issues WHERE id IN (9971, 9975, 9990);
 ```
 
 Remove these locations from disk.
