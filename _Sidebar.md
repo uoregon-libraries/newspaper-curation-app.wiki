@@ -11,6 +11,7 @@ Setup / Usage
 - [[Using NCA]]
 - [[Workflow Overview]]
 - [[Workflow (Technical)|Workflow-Technical]]
+  - [[Adding Titles]] (backend stuff that has to happen, not the relatively simple task of adding a title on the frontend)
   - [[Fixing Page Review Deletions]]
   - [[Fixing Flagged Workflow Issues]]
   - [[Fixing Batches]]
