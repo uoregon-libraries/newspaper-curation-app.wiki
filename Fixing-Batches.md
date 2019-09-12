@@ -57,6 +57,23 @@ If the batch is ready for QC, you can fail it by typing "failqc".  This would
 update the batch status as well as removing its files from your batch output
 path so that the batch can be regenerated when it's fixed.
 
+### delete
+
+After failing a batch, you have the option to delete it completely.  *This
+should only be done if the batch is so broken that removing bad issues
+individually is less feasible than manually removing issues from the database!*
+
+All issues will be removed from the batch, but their metadata will remain unchanged otherwise.  If a large number of issues have to be corrected, you'll have to remove them via direct SQL, e.g.:
+
+```sql
+UPDATE issues
+  SET workflow_step = 'UnfixableMetadataError' AND error = 'Re-OCR all these!'
+  WHERE lccn = 'sn88086023' AND workflow_step = 'ReadyForBatching' AND ...;
+```
+
+**This is obviously dangerous**.  To reiterate, if it is at all possible,
+issues should be removed individually.
+
 ### search / list
 
 You can list all issues associated with a batch using "list".  You can also
