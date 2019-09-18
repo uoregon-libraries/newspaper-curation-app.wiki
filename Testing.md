@@ -5,8 +5,8 @@ Running unit tests is easy:
 
     make test
 
-This compiles all of the code and tests any *_test.go files.  Test coverage is
-spotty at best right now, but the compile-time checks catch the most common
+This compiles all of the code and tests any `*_test.go` files.  Test coverage
+is spotty at best right now, but the compile-time checks catch the most common
 problems, like typos in variable names.
 
 Contributors: feel free to add more unit tests to improve overall coverage!
