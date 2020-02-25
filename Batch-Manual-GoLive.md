@@ -36,13 +36,11 @@ tank" until we have enough data to warrant a transfer:
   move to the dark archive
 - Update the batch's `archived_at` date
 - About four weeks after the `archived_at` date, we expect the dark archive is
-  safe and backed up:
-  - Set the batch status to `live_done` for all batches which were archived a while ago:
-    - `UPDATE batches SET status = 'live_done' WHERE status = 'live' AND archived_at < DATE_SUB(NOW(), INTERVAL 4 WEEK)`
-  - Delete workflow folders.  This is very manual right now, but you can get a
-    list of folders which are safe to delete with some SQL:
-    - `SELECT i.location FROM issues i WHERE i.ignored = 1 AND i.location <> '' AND batch_id IN (SELECT id FROM batches WHERE status = 'live_done')`
-  - Clear the issues' locations:
-    - `UPDATE issues SET location = '' WHERE batch_id IN (...)`
-  - *Do not* remove the database records.  They use very little space and act
-    as a nice paper trail or even a way to rebuild batch metadata in a pinch.
+  safe and backed up
+
+There's a script to help with cleanup: `bin/delete-live-done-issues`, built in
+a standard `make` run.  This script will take these archive, safe batches,
+update their status to `live_done`, indicating they need no more consideration
+from NCA.  Then all issues associated with any `live_done` batch will be
+removed from the filesystem, and their database records' locations will be
+cleared to indicate they are no longer on local storage.
