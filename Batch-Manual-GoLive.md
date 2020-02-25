@@ -39,8 +39,10 @@ tank" until we have enough data to warrant a transfer:
   safe and backed up
 
 There's a script to help with cleanup: `bin/delete-live-done-issues`, built in
-a standard `make` run.  This script will take these archive, safe batches,
-update their status to `live_done`, indicating they need no more consideration
-from NCA.  Then all issues associated with any `live_done` batch will be
-removed from the filesystem, and their database records' locations will be
-cleared to indicate they are no longer on local storage.
+a standard `make` run.  This script will take these four-weeks-plus archived
+batches and update their status to `live_done`, indicating they need no more
+consideration from NCA.  Then all issues associated with any `live_done` batch
+will be removed from the filesystem, and their database records' locations will
+be cleared to indicate they are no longer on local storage.  This should be run
+regularly to prevent massive disk use, since otherwise all TIFFs, JP2s, PDFs,
+and XMLs for all issues will stay on your filesystem indefinitely.
