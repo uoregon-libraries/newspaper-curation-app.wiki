@@ -65,13 +65,14 @@ Database Setup
 
 Creating / migrating the database can be done manually by
 executing the "up" sections of the various migration files, but it's *far*
-easier to just use [goose](https://bitbucket.org/liamstask/goose):
+easier to just use [goose](https://github.com/pressly/goose)
 
-    goose up
+    go get -u github.com/pressly/goose/cmd/goose
+    goose -dir ./db/migrations/ mysql "<user>:<password>@tcp(<db host>:3306)/<database name>" up
 
-If you use docker:
+*(Obviously you must replace `<user>`, `<password>`, `<db host>`, and `<database
+name>` with appropriate values for your environment!)*
 
-    docker-compose run --rm db-migrate goose up
-
-(Note that if you are using docker, you shouldn't have to migrate manually
-unless something went wrong, such as can happen during development)
+If you use docker, the entrypoint script should migrate automatically whenever
+the container starts up.  If you're doing development and break the automatic
+migration, just use the steps above inside the web container.
