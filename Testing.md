@@ -69,7 +69,7 @@ Get into the `test` directory and clone our test source issues:
     cd test
     git clone git@github.com:uoregon-libraries/nca-test-data.git sources
 
-Despite the size of the download (nearly half a gig), this represents very few
+Despite the size of the download, this represents very few
 useful test cases.  It's more of a way to get started with the app than any
 kind of comprehensive set of test issues.  Also note that some of the data is
 purposefully incorrect or broken in order to test how NCA responds to it.
@@ -127,16 +127,12 @@ directory has issues, you're ready to actually use the data:
 Saving State
 ---
 
-At any time you can save your state via `backup-state.sh`.  This creates a tar
-of *all files* in the fake mount as well as an SQL export of all data in the
-dockerized database (assuming your docker install puts data in
+At any time you can save and restore the application's state via the top-level
+`manage` script.  This script has a variety of commands, but `./manage backup`
+and `./manage restore` will back up or restore **all files** in the fake mount
+as well as all data volumes for NCA, assuming your docker install puts data in
 `/var/lib/docker/volumes` and you don't change the project name from the
-default of "nca").
-
-This *must be run as root* in order to access the mysql files.
-
-You can run `restore-state.sh` to put all the files back into `fakemount`, and
-restore the database.
+default of "nca".
 
 This can be very handy for verifying a process such as generating batches,
 where you may want to have the same initial state, but see what happens as you
