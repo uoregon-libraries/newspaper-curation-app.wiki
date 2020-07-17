@@ -41,9 +41,9 @@ PDFs might already be ordered correctly, but we've found the need to manually
 reorder them many times, and have decided an out-of-band process for reviewing
 and reordering is necessary.  An easy approach is to have somebody use
 something like Adobe Bridge to review and rename in bulk.  Once complete, an
-issue's filenames need to be in the format `dddd.pdf`; e.g., `0001.pdf`,
-`0002.pdf`, etc.  Until issues are renamed in this way, the job runner will not
-pick them up.
+issue's filenames need to be ordered by their filenames, e.g., `0001.pdf`,
+`0002.pdf`, etc.  Until issues are all given a fully numeric name, the job
+runner will not pick them up.
 
 **Note**: if issue folders are deleted from the page review location for any
 reason, they must be cleaned up manually: [[Fixing Page Review Deletions]].  Once
@@ -52,7 +52,7 @@ to go a bit haywire, and the issues can't be re-uploaded since NCA will believe
 they quasi-exist.
 
 For scanned issues, since they are in-house for us, it is assumed they're already
-going to be properly named (`dddd.tif` and `dddd.pdf`) and ordered, so after
+going to be properly named (`<number>.tif` and `<number>.pdf`) and ordered, so after
 being queued, they get moved and processed for derivatives, then they're
 available in the workflow for metadata entry.
 
@@ -90,12 +90,6 @@ The derivative jobs are very fault-tolerant:
 These two factors make it easy to re-kick-off a derivative process without
 worrying about data corruption.
 
-Additionally, if derivatives do need to be forcibly regenerated, it's possible
-(though annoying as it requires database manipulation) to delete `dddd.jp2` and
-`dddd.xml`, and manually create a new derivative job.  This kind of low-level
-manipulation should never be necessary, but it is an option if something very
-unexpected happens.
-
 Error Reports
 ---
 
@@ -127,7 +121,7 @@ indefinitely.
 
 Once batches are generated, they will appear in the configured
 `BATCH_OUTPUT_PATH`.  The `batches` table in the database will show the batch
-with a `status` of "qc_ready".
+with a `status` of `qc_ready`.
 
 Please note that a bagit job will still be running in the background.  Bag
 files are unnecessary to load a batch into ONI or Chronam, so the job can
