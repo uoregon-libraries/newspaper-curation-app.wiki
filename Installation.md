@@ -26,8 +26,8 @@ Manual installation has several prerequisites:
 **Please note**: The easiest way to get up and running with NCA is via
 our Docker configuration / setup.
 
-- <https://github.com/uoregon-libraries/newspaper-curation-app/blob/master/docker-compose.yml>
-- <https://github.com/uoregon-libraries/newspaper-curation-app/tree/master/docker>
+- <https://github.com/uoregon-libraries/newspaper-curation-app/blob/main/docker-compose.yml>
+- <https://github.com/uoregon-libraries/newspaper-curation-app/tree/main/docker>
 
 It's not difficult to run NCA on a VM or bare metal, but if you go that
 route, you'll find the docker setup helpful just in terms of understanding the
