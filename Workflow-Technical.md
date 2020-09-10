@@ -103,9 +103,9 @@ Post-Metadata / Batch Generation
 
 After metadata has been entered and approved, the issue is considered "done".
 An issue XML will be generated (using the METS template defined by the setting
-`METS_XML_TEMPLATE_PATH`) and born-digital issues' master PDFs are moved into
-the issue location for safe-keeping.  Assuming these are done without error,
-the issue is marked "ready for batching".
+`METS_XML_TEMPLATE_PATH`) and born-digital issues' original PDF(s) is/are moved
+into the issue location for safe-keeping.  Assuming these are done without
+error, the issue is marked "ready for batching".
 
 The batch queue command-line script (compiled to `bin/queue-batches`) grabs all
 issues which are ready to be batched, organizes them by MARC Org Code (a.k.a.,

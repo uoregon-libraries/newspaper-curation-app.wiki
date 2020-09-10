@@ -9,7 +9,6 @@ If you don't know offhand what's been deleted, but you've seen log errors about 
 
 ```bash
 cat /var/log/nca-* | grep " - ERROR - " | \
-    grep -v "Job is successful, but master files" | \
     sed 's|^.* - ERROR - ||' | \
     sed 's|^.* \(/mnt/news/.*\): no such file or directory$|\1|' | \
     sort | uniq -c | sort -n
@@ -45,10 +44,10 @@ WHERE id in (9971, 9975, 9990);
 
 The database is fixed!
 
-Delete master backups?
+Delete backups?
 ---
 
-If the issues are completely ruined and the master backups are known to be bad, you should delete them.  Get their locations from the database:
+If the issues are completely ruined and the backups are known to be bad, you should delete them.  Get their locations from the database:
 
 ```sql
 SELECT master_backup_location FROM issues WHERE id IN (9971, 9975, 9990);

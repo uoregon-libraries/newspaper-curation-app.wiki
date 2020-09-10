@@ -8,8 +8,7 @@ at least for the UO workflow:
   # $dest_batch is something like /mnt/production/batch_washingtoncountycooperativelibraryservice_20180918BasaltVampireTramplingCrabgrass_ver01
   rsync -av flags --delete \
   --exclude="*.tif" --exclude="*.tiff" --exclude="*.TIF" --exclude="*.TIFF" \
-  --exclude="master/" \
-  --exclude="master.tar.bz" \
+  --exclude="*.tar.bz" --exclude="*.tar" \
   $src/ $dest_batch
   ```
 
