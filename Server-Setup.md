@@ -26,10 +26,10 @@ Before anything can be done, the following setup has to happen:
    `/mnt/news/sftp/bar` should contain a different title's issues.
 1. Somebody sets up the full swath of folders, mounting to network storage
    as it makes sense.
-   - `MASTER_PDF_UPLOAD_PATH` (`/mnt/news/sftp`): One subfolder should be set up per title
-   - `MASTER_SCAN_UPLOAD_PATH` (`/mnt/news/scans`): This is where in-house scans would be uploaded.
-   - `MASTER_PDF_BACKUP_PATH` (`/mnt/news/backup/master`): Short-term storage
-     where master PDFs will be moved after being split.  They may need to be
+   - `PDF_UPLOAD_PATH` (`/mnt/news/sftp`): One subfolder should be set up per title
+   - `SCAN_UPLOAD_PATH` (`/mnt/news/scans`): This is where in-house scans would be uploaded.
+   - `ORIGINAL_PDF_BACKUP_PATH` (`/mnt/news/backup/originals`): Short-term storage
+     where uploaded PDFs will be moved after being split.  They may need to be
      held a few months for embargoed issues, but they're auto-purged once the
      issue has been put into a batch.
    - `PDF_PAGE_REVIEW_PATH` (`/mnt/news/page-review`): Issues which came from
