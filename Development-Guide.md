@@ -155,3 +155,42 @@ into a `.bash_aliases` file or similar.
   cached compiler output
 - Run `make distclean` if you want to delete all cached / downloaded
   dependencies.  This should rarely be necessary, if ever.
+
+Advanced Users
+---
+
+A handy script, `scripts/localdev.sh`, has been provided **for advanced
+users**.  Using it via `source` will expose several useful functions for easing
+a more local development environment.  Docker is still expected for the IIIF
+server and the database, but the NCA applications will be completely local.
+This can be a much faster way to do development if you don't mind a more
+complicated setup.
+
+For this to work, however:
+
+- You must understand how the Docker image works and replicate it locally.
+  This means all the dependencies, like poppler utils and openjpeg, must be
+  installed *locally*.  Don't pursue this avenue if you don't know how or
+  aren't comfortable locally installing these things.
+- You must have a strong understanding of how NCA works: which binaries do
+  what, the overall workflow both at a high-level and a technical level, etc.
+- You must have a pretty thorough understanding of bash so you can read through
+  `localdev.sh` and figure out which commands make sense.  They won't be
+  documented very carefully here.
+- You must be comfortable working with docker on the command line.
+
+Settings:
+
+- *All paths* need to point to your local filesystem, e.g.,
+  `APP_ROOT="/home/jechols/nca"`.
+- `WEBROOT="http://localhost:8080"`
+- `IIIF_BASE_URL="http://localhost:12415/images/iiif"`
+- Paths to commands must match the path on your local system: `GHOSTSCRIPT`,
+  `OPJ_COMPRESS`, etc.
+
+Additionally, `docker-compose.override.yml` needs to expose RAIS ("iiif") on
+12415 and mysql ("db") on 3306.
+
+The rest is left as an exercise for the reader.  Really, if you made it this
+far, and you grasp bash, reading the localdev script should get you the rest of
+the way.
