@@ -1,5 +1,4 @@
-Fixing Flagged Workflow Issues
-===
+# Fixing Flagged Workflow Issues
 
 This refers to issues which were already queued from their uploaded location,
 had derivatives generated, and were ready for metadata entry.
@@ -16,56 +15,53 @@ the problems on this issue".  We have seen a variety of problems like this:
   location, pages were missing from an upload, etc.)
 
 Most errors can be caught prior to queueing an issue for processing, so it is
-very important that users be aware of the additional cost of having to fix
+very important that curators be aware of the additional cost of having to fix
 issues that are incorrect after they've gotten into the workflow.
 
-Identifying bad issues
----
+## Identifying bad issues
 
-On the backend, identifying issues with errors is fairly simple so long as you
-have database access:
+NCA now provides a place for privileged users to process "unfixable" errors.
+Anybody with the "Issue Manager" role can see a tab in the Workflow section of
+the application labeled "Unfixable Errors".  In this tab, issue managers can
+claim and then process these issues, choosing to return them back to NCA if
+they were flagged incorrectly, or move them to a configured error location
+(`ERRORED_ISSUES_PATH` in the settings file).
 
-    SELECT * FROM issues WHERE error <> '' AND ignored = 0
+When moved to the error location, the issues will be put into a directory based
+on the current month so that they're somewhat organized without having so many
+subdirectories as to make the process more painful than necessary.
 
-Fixing bad issues
----
+Within the month subdirectory, issues will be identifiable by their LCCN, date,
+edition, and database id in the same way they existed in the workflow location.
+This will look something like `sn96088087-2010041901-1`.  Under that directory
+you will find `content` and `derivatives`.  The derivatives are preserved just
+in case debugging is necessary (e.g., if a JP2 is broken, but the source PDF
+seems fine).  The content directory will contain the source files, including
+original uploads in the case of publishers' sftp-delivered files, in an archive
+called `original.tar`.
 
-This is a much more difficult problem to solve.  We have a command-line tool
-which can automate the process of pulling bad issues out of the workflow, but
-fixing them will almost always require manually examining them one by one to
-determine what to do.  There are cases where the only option is to delete the
-issue entirely and accept that it will not be able to be a part of your
-archive.  This can happen if the publisher uploaded the wrong issue and no
-longer has access to the original files, or if scanned papers' TIFFs were
-corrupt and the original paper is no longer available.
+Additionally, a file called `actions.txt` will be present and describe all
+actions taken on the issue along with any comments written by curators and
+reviewers.
 
-To move issues out of the application, use the tool `move-errored-issues`.
-This will:
+## Fixing removed issues
 
-- Identify all issues with errors
-- Move their entire issue directory to a chosen destination
-  - This includes all derivative files, such as XML and JP2 files, in order to
-    assist debugging (e.g., is the PDF good but the JP2 bad?)
-- Move the source PDF file(s) in the case of born-digital uploads
-- Update the database to ignore the issues for good, by setting `ignored` to 1
-- Write out the reported error into `error.txt` so a non-admin can read the
-  reported problem
+This is a much more difficult problem to solve, because of the wide variety of
+errors that can occur.  Fixing problems will typically require a manual
+examination of each issue that was removed.  The `actions.txt` file should help
+understand what caused the issue to be removed, but that won't necessarily help
+fix the problem.
 
-This application offers a blind, brute-force approach, and it's worth noting
-that in rare cases a fix may be easier via raw SQL and filesystem manipulation.
-For example, if it's obviously a duplicate upload, the workflow directory can
-be deleted and then the record flagged for ignore:
+There are cases where the only option is to delete the issue entirely and
+accept that it will not be able to be a part of your archive.  This can happen
+if the publisher uploaded the wrong issue and no longer has access to the
+original files, or if scanned papers' TIFFs were corrupt and the original paper
+is no longer available.
 
-    UPDATE issues SET ignored = 1 , location = '' WHERE id = ...
+## Putting issues back into the workflow
 
-It is *extremely important* that the dev/admin be **very** comfortable with the
-database, command-line filesystem hacking, and the NCA process as a whole.
-
-Putting issues back into the workflow
----
-
-After running `move-errored-issues`, if an issue can be fixed and put back into
-the workflow, there are typically two options:
+If an issue can be fixed and put back into the workflow, there are typically
+two options:
 
 - Pretend it's a new upload and start right at the beginning.  Derivative files
   must be removed, and the uploads must conform to the file and folder specs as
@@ -81,5 +77,4 @@ certain** you understand the application as well as *the precise meaning of
 every field in every table*.
 
 Generally speaking, if database manipulation *is* the correct approach, it
-should have been done *instead of* running `move-errored-issues`, not after
-running that tool.
+should have been done *instead of* reporting an error and removing the issue.
