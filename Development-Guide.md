@@ -87,11 +87,6 @@ Note that once it's been built, further builds will be quick as docker will
 cache the expensive operations (compiling custom versions of poppler and
 openjpeg) and only update what has changed (e.g., NCA source code).
 
-*(Note that you can often just run `docker-compose pull`, grabbing the latest
-published NCA application image.  This is **potentially risky**, however, as
-it's sometimes out-of-date with the github repository, especially the "develop"
-branch)*
-
 #### Start the stack
 
 Run `docker-compose up`, and the application will be available at
