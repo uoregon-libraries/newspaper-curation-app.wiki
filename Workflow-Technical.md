@@ -95,8 +95,8 @@ Error Reports
 
 If an issue has some kind of problem which cannot be fixed with metadata entry,
 the metadata person will report an error.  Once an error is reported, the issue
-will be hidden from the NCA UI and a developer will have to fix the problem
-somewhat manually.  See [[Fixing Flagged Workflow Issues]].
+will be hidden from all but Issue Managers in the NCA UI and one of them will
+have to decide how to handle it.  See [[Fixing Flagged Workflow Issues]].
 
 Post-Metadata / Batch Generation
 ---
