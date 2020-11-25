@@ -1,15 +1,30 @@
-Any time issues are deleted from the "page review" location, manual cleanup is
-required.  Sometimes this is the best way to deal with issues that were
-uploaded with critical errors, but it is better to avoid letting bad issues get
-into the app in the first place by carefully reviewing uploads before queueing
-them.
+# Page Review Problems
 
-Manual remediation is ugly because in the 3+ years we've been doing this, this
-situation has occurred exactly once.  We may work on a tool to fix this, but
-it's so rare a problem that it could be a while.
+The "page review" location is one of the most dangerous in the application due
+to the requirement that people manually edit and rename files.  There are
+potentially a *lot* of difficult problems to manage here.
 
-Identify the deleted issues
----
+## Manual Deletion
+
+If issues got to the page-review step when they shouldn't have, the only option
+is to remove them.  **Make sure you do this right**.  There is a tool for this
+process, and manually deleting issues will cause you *pain* (see below).
+
+To use the tool, build NCA with `make`, and run `./bin/page-review-issue-fixer
+-c ./settings --key ...`.  You can specify multiple issue keys or even a file
+full of issue keys.  Use `--help` for a complete explanation.
+
+Once this tool runs, if all goes well the issues will get queued up and moved
+to the configured error location.  From there you can do whatever you like with
+the issues, as described in [[Fixing Flagged Workflow Issues]].
+
+## Accidental Deletion
+
+Sometimes a helpful curator deletes the issues manually, not being aware this
+shouldn't happen.  On these occasions, manual cleanup is required, and it gets
+very ugly.
+
+### Identify the deleted issues
 
 If you don't know offhand what's been deleted, but you've seen log errors about
 the page review location, this might help.
@@ -35,8 +50,7 @@ the changing bits so the unique issues can be aggregated and counted)
 The database ids are the last number in an issue's path.  e.g.,
 `/mnt/news/page-review/sn99063854-1925122501-9971` has a database id of 9971.
 
-Fix the data
----
+### Fix the data
 
 First, **verify** that the issues are in fact not on the filesystem.  If you
 see errors about database id 9971, you can query its location:
@@ -61,8 +75,7 @@ WHERE id in (9971, 9975, 9990);
 
 The database is fixed!
 
-Delete backups?
----
+### Delete backups?
 
 If the issues are completely ruined and the backups are known to be bad, you
 should delete them.  Get their locations from the database:
