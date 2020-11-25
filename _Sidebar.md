@@ -12,7 +12,7 @@ Setup / Usage
 - [[Workflow Overview]]
 - [[Workflow (Technical)|Workflow-Technical]]
   - [[Adding Titles]] (backend stuff that has to happen, not the relatively simple task of adding a title on the frontend)
-  - [[Fixing Page Review Deletions]]
+  - [[Handling Page Review Problems]]
   - [[Fixing Flagged Workflow Issues]]
   - [[Fixing Batches]]
   - [[Manually Pushing Batches Live|Batch-Manual-GoLive]]

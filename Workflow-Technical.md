@@ -46,7 +46,7 @@ issue's filenames need to be ordered by their filenames, e.g., `0001.pdf`,
 runner will not pick them up.
 
 **Note**: if issue folders are deleted from the page review location for any
-reason, they must be cleaned up manually: [[Fixing Page Review Deletions]].  Once
+reason, they must be cleaned up manually: [[Handling Page Review Problems]].  Once
 NCA is tracking uploads, deleting them outside the system will cause error logs
 to go a bit haywire, and the issues can't be re-uploaded since NCA will believe
 they quasi-exist.
