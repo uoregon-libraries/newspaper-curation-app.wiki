@@ -24,3 +24,5 @@ Contributing
 
 - [[Development Guide]]
 - [[Testing]]
+- Developer how-tos:
+  - [[Adding Job Types|How-To-Add-Job-Types]]
