@@ -21,7 +21,7 @@ Manual installation has several prerequisites:
 - MariaDB
 - An IIIF server capable of handling tiled JP2 files without a ton of overhead (e.g.,
   [RAIS](https://github.com/uoregon-libraries/rais-image-server))
-- Apache for authentication as well as proxying to NCA and the IIIF server
+- Apache/nginx for authentication as well as proxying to NCA and the IIIF server
 
 **Please note**: The easiest way to get up and running with NCA is via
 our Docker configuration / setup.
